@@ -98,7 +98,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3Xnlu8u9hCY
 - On a large part the prompt is in the centre and may not show. Put it in an attachment at the right place. [10:36](https://youtu.be/MrY2HJAlBM4?t=636)
 - `Exclusivity` decides if several prompts may show at once. [12:39](https://youtu.be/MrY2HJAlBM4?t=759), [14:43](https://youtu.be/MrY2HJAlBM4?t=883)
 - A `ClickDetector` only adds a click with the mouse. The prompt does more. [14:43](https://youtu.be/MrY2HJAlBM4?t=883), [16:50](https://youtu.be/MrY2HJAlBM4?t=1010)
-- **Check:** his local example lets the client fire a remote that takes health. For real actions connect `Triggered` in a server script, and still check distance and state there.
+- **Check:** the local example lets the client fire a remote that takes health. For real actions connect `Triggered` in a server script, and still check distance and state there.
 - Feeds: [gui building](../concepts/gui-building.md), [player input](../concepts/player-input.md), [security](../concepts/security.md)
 
 ## 13. UI layouts

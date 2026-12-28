@@ -36,7 +36,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 - Doors and props can use the animation editor too. Add an AnimationController with an Animator, and join the parts with Motor6Ds. [0:25](https://youtu.be/ZPviBfpPloE?t=25)
 - The offsets `C0` and `C1` decide the point it turns around, so a door turns at its edge. [2:27](https://youtu.be/ZPviBfpPloE?t=147)
 - An animation event such as "pause" lets a script stop the door while it is open. [6:33](https://youtu.be/ZPviBfpPloE?t=393)
-- His test with hundreds of moving doors: animation used about 16 ms of CPU and no network while moving. Server tweens used about 60 ms and 1,800 KB per second. Physics used about 32 ms and 41 KB per second. [18:51](https://youtu.be/ZPviBfpPloE?t=1131), [22:56](https://youtu.be/ZPviBfpPloE?t=1376)
+- The test with hundreds of moving doors: animation used about 16 ms of CPU and no network while moving. Server tweens used about 60 ms and 1,800 KB per second. Physics used about 32 ms and 41 KB per second. [18:51](https://youtu.be/ZPviBfpPloE?t=1131), [22:56](https://youtu.be/ZPviBfpPloE?t=1376)
 - Only the physics door carries a player who stands on it. [16:44](https://youtu.be/ZPviBfpPloE?t=1004)
 - Feeds: [animation](../concepts/animation.md), [tweening](../concepts/tweening.md), [networking optimisation](../concepts/networking-optimisation.md)
 
@@ -54,7 +54,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 [Watch](https://youtu.be/UamdKI7k4Mw)
 - The main idea is a deterministic game. Server and clients run the same steps from the same start time and the same random seed, so they reach the same result. The server never sends enemy positions. [2:28](https://youtu.be/UamdKI7k4Mw?t=148)
 - The game counts in ticks. Each heartbeat works out which tick it should be, from the server time, and catches up. Do not use delta time for the rules of such a game. [17:00](https://youtu.be/UamdKI7k4Mw?t=1020), [19:05](https://youtu.be/UamdKI7k4Mw?t=1145)
-- He uses 48 ticks per second. Between 30 and 60 is sensible, because more forces slow devices to run several ticks in one frame. [1:29:05](https://youtu.be/UamdKI7k4Mw?t=5345)
+- The video uses 48 ticks per second. Between 30 and 60 is sensible, because more forces slow devices to run several ticks in one frame. [1:29:05](https://youtu.be/UamdKI7k4Mw?t=5345)
 - Never loop over a dictionary when the order matters. The order can differ on each machine. Use an array or a linked list. [23:15](https://youtu.be/UamdKI7k4Mw?t=1395)
 - For the same reason sort `GetChildren()` by something unique, such as the name. [3:55:35](https://youtu.be/UamdKI7k4Mw?t=14135)
 - The path is cut into thousands of small steps made once at the start. An enemy only stores its step number. [1:02:17](https://youtu.be/UamdKI7k4Mw?t=3737)
@@ -77,7 +77,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 ## Linked List / Signals
 [Watch](https://youtu.be/DTEraIOfoS0)
 - In a linked list every item points to the next one. In a doubly linked list it also points to the one before, so an item can be removed without a search. [0:27](https://youtu.be/DTEraIOfoS0?t=27), [1:14:08](https://youtu.be/DTEraIOfoS0?t=4448)
-- `table.remove` in the middle moves all later items down. This is written in C and is fast. In his tests about 500 items had to move before a linked list won. [12:47](https://youtu.be/DTEraIOfoS0?t=767)
+- `table.remove` in the middle moves all later items down. This is written in C and is fast. In the tests about 500 items had to move before a linked list won. [12:47](https://youtu.be/DTEraIOfoS0?t=767)
 - Choose by features, not by speed. The speed matters only with about 5,000 items or more and changes at the front. [14:50](https://youtu.be/DTEraIOfoS0?t=890)
 - While you loop over a dictionary you may remove items, but you must never add new ones. While you loop forward over an array, removing an earlier item makes the loop skip one. A linked list allows both. [41:31](https://youtu.be/DTEraIOfoS0?t=2491), [57:45](https://youtu.be/DTEraIOfoS0?t=3465), [1:14:08](https://youtu.be/DTEraIOfoS0?t=4448)
 - Loop over an array backwards when you remove items in the loop. [53:42](https://youtu.be/DTEraIOfoS0?t=3222)
@@ -95,7 +95,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 - Keep a list of waiting threads for each player and remove the empty list, so nothing stays behind. [8:41](https://youtu.be/A14qFAyFYhQ?t=521)
 - An answer can arrive when nobody asked. The server must ignore it. [10:45](https://youtu.be/A14qFAyFYhQ?t=645)
 - `debug.setmemorycategory` gives a script its own line in the Developer Console (F9), which makes a leak easy to see. [0:24](https://youtu.be/A14qFAyFYhQ?t=24)
-- **Check:** his version matches answers by order only. Send a number with each question, so that a late answer cannot be used for the next question. Also clear the list when a player leaves.
+- **Check:** the version matches answers by order only. Send a number with each question, so that a late answer cannot be used for the next question. Also clear the list when a player leaves.
 - Feeds: [remotes](../concepts/remotes.md), [memory leaks](../concepts/memory-leaks.md), [security](../concepts/security.md), [debugging](../concepts/debugging.md)
 
 
@@ -114,7 +114,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 ## Luau Type Checking
 [Watch](https://youtu.be/eRVDL7xlN8g)
 - Types only help you while you write. A wrong type gives a warning in the editor and does not stop the game. [2:26](https://youtu.be/eRVDL7xlN8g?t=146)
-- `--!strict` works out the types from the values. `--!nonstrict` often gives `any`, which hides mistakes. He prefers strict. [20:57](https://youtu.be/eRVDL7xlN8g?t=1257)
+- `--!strict` works out the types from the values. `--!nonstrict` often gives `any`, which hides mistakes. The video prefers strict. [20:57](https://youtu.be/eRVDL7xlN8g?t=1257)
 - `number?` means a number or nil. [10:38](https://youtu.be/eRVDL7xlN8g?t=638)
 - Give a long type a name with `type`, and use `export type` so other modules can use it as `Module.TypeName`. [16:48](https://youtu.be/eRVDL7xlN8g?t=1008)
 - **Check:** the video is older than the current type solver, so some messages and defaults have changed. The idea is the same. See the Luau docs.
@@ -150,7 +150,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 - Inside the minimum radius parts are sent first. Between the minimum and the target radius they are sent when there is time. [4:27](https://youtu.be/d8pqcfxqmek?t=267)
 - Keep the minimum radius clearly smaller than the target radius. If they are equal and the integrity mode waits for the minimum radius, the game pauses all the time. [6:30](https://youtu.be/d8pqcfxqmek?t=390)
 - `ReplicationFocus` can point to another part, for example a drone the player controls. [8:31](https://youtu.be/d8pqcfxqmek?t=511)
-- Opportunistic stream-out removes far parts at once. He suggests it for worlds with many moving parts, and low memory mode for worlds that stand still. [12:36](https://youtu.be/d8pqcfxqmek?t=756), [16:40](https://youtu.be/d8pqcfxqmek?t=1000)
+- Opportunistic stream-out removes far parts at once. The video suggests it for worlds with many moving parts, and low memory mode for worlds that stand still. [12:36](https://youtu.be/d8pqcfxqmek?t=756), [16:40](https://youtu.be/d8pqcfxqmek?t=1000)
 - An Atomic model arrives and leaves as one piece. A nonatomic model stays as an empty shell, and its attributes still reach the client. [18:40](https://youtu.be/d8pqcfxqmek?t=1120), [20:47](https://youtu.be/d8pqcfxqmek?t=1247)
 - Persistent models are always there. You can also make a model persistent for one player with `AddPersistentPlayer`. [22:49](https://youtu.be/d8pqcfxqmek?t=1369)
 - Moving things to ReplicatedStorage on the client is not the same as streaming. The server still sends their changes. [14:39](https://youtu.be/d8pqcfxqmek?t=879)
@@ -160,7 +160,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 
 ## Optimizing Tweens
 [Watch](https://youtu.be/ZJnMimf9n5Y)
-- A tween on the server sends every step to every client. In his test one part used about 1.5 KB per second. [0:27](https://youtu.be/ZJnMimf9n5Y?t=27)
+- A tween on the server sends every step to every client. In the test one part used about 1.5 KB per second. [0:27](https://youtu.be/ZJnMimf9n5Y?t=27)
 - Better: the server sends the part, the tween settings and the goal once. Each client plays the tween itself. It also looks smoother. [2:27](https://youtu.be/ZJnMimf9n5Y?t=147), [8:34](https://youtu.be/ZJnMimf9n5Y?t=514)
 - `TweenInfo` cannot go through a remote. Send a table and build the `TweenInfo` on the client. [4:29](https://youtu.be/ZJnMimf9n5Y?t=269), [6:31](https://youtu.be/ZJnMimf9n5Y?t=391)
 - After the tween time the server sets the final values itself, so both sides agree. [14:48](https://youtu.be/ZJnMimf9n5Y?t=888)
@@ -216,7 +216,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 [Watch](https://youtu.be/FfCs6ASfcuc)
 - A clock on each client that agrees with the server gives day and night and round timers without sending data every second. [0:25](https://youtu.be/FfCs6ASfcuc?t=25)
 - `os.time()` comes from the computer of the player and can be changed. `os.clock()` is different on every machine. [2:32](https://youtu.be/FfCs6ASfcuc?t=152), [6:37](https://youtu.be/FfCs6ASfcuc?t=397)
-- He asks the server for its clock once and adds half of the ping. [8:39](https://youtu.be/FfCs6ASfcuc?t=519), [10:42](https://youtu.be/FfCs6ASfcuc?t=642)
+- The video asks the server for its clock once and adds half of the ping. [8:39](https://youtu.be/FfCs6ASfcuc?t=519), [10:42](https://youtu.be/FfCs6ASfcuc?t=642)
 - For a round, send only the end time once. Each client counts down to it. [12:47](https://youtu.be/FfCs6ASfcuc?t=767), [14:47](https://youtu.be/FfCs6ASfcuc?t=887)
 - **Check:** today use `workspace:GetServerTimeNow()`. It does this for you.
 - Feeds: [networking optimisation](../concepts/networking-optimisation.md), [task scheduler](../concepts/task-scheduler.md), [lighting and effects](../concepts/lighting-and-effects.md)
@@ -229,7 +229,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 - Because only one reserved server runs for one id, it can load its data at the start and save it once in `BindToClose`. [24:55](https://youtu.be/c4DymnlVuL0?t=1495), [33:05](https://youtu.be/c4DymnlVuL0?t=1985)
 - MessagingService sends the player count of one server to the others, for example to show it above a door. [39:24](https://youtu.be/c4DymnlVuL0?t=2364), [41:27](https://youtu.be/c4DymnlVuL0?t=2487)
 - Lua detail: `a:f(x)` is the same as `a.f(a, x)`. This is why `pcall(store.GetAsync, store, key)` works. [8:34](https://youtu.be/c4DymnlVuL0?t=514)
-- **Check:** he pastes the access code into the script by hand. Better save the code in a data store or memory store. Save also at a regular time, not only when the server closes, because a crash loses everything. Console cross-play settings can open two servers for one code, so two servers may write the same key.
+- **Check:** the video pastes the access code into the script by hand. Better save the code in a data store or memory store. Save also at a regular time, not only when the server closes, because a crash loses everything. Console cross-play settings can open two servers for one code, so two servers may write the same key.
 - Feeds: [teleport and messaging](../concepts/teleport-and-messaging.md), [data stores](../concepts/data-stores.md)
 
 
@@ -268,7 +268,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 ## Minimap
 [Watch](https://youtu.be/fsom_THrNhE)
 - A `ViewportFrame` shows copies of the map parts from a camera high above. A small field of view makes the picture flat. [2:26](https://youtu.be/fsom_THrNhE?t=146), [4:30](https://youtu.be/fsom_THrNhE?t=270)
-- A viewport draws again only when its camera or its parts change. So he moves the finished picture and redraws only when the player enters a new chunk. [6:34](https://youtu.be/fsom_THrNhE?t=394), [8:37](https://youtu.be/fsom_THrNhE?t=517), [10:44](https://youtu.be/fsom_THrNhE?t=644)
+- A viewport draws again only when its camera or its parts change. So the video moves the finished picture and redraws only when the player enters a new chunk. [6:34](https://youtu.be/fsom_THrNhE?t=394), [8:37](https://youtu.be/fsom_THrNhE?t=517), [10:44](https://youtu.be/fsom_THrNhE?t=644)
 - Integer part = which chunk, remainder (modulus) = where in the chunk. [8:37](https://youtu.be/fsom_THrNhE?t=517)
 - The camera height and the chunk size must fit the field of view exactly, or the picture jumps at the border. [14:52](https://youtu.be/fsom_THrNhE?t=892)
 - Player markers move every frame, but the map does not. [25:15](https://youtu.be/fsom_THrNhE?t=1515)
@@ -284,7 +284,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 - Do not send the mouse position every frame. Send it when it moved more than a few studs, and move the target smoothly on your own client. [25:12](https://youtu.be/JV8W8C-8o_c?t=1512), [27:15](https://youtu.be/JV8W8C-8o_c?t=1635)
 - These functions take time. Make both halves first, then parent them and push them apart. Anchor the old part while you wait. [54:04](https://youtu.be/JV8W8C-8o_c?t=3244), [56:04](https://youtu.be/JV8W8C-8o_c?t=3364)
 - On touch, hold the camera still while cutting and ignore touches on the thumbstick. [1:06:22](https://youtu.be/JV8W8C-8o_c?t=3982)
-- **Check:** he says himself that the server must repeat every check: is the part in the allowed folder, is it close enough, and is the CFrame valid. Each cut costs a lot, so also limit how often and how small.
+- **Check:** the video itself says that the server must repeat every check: is the part in the allowed folder, is it close enough, and is the CFrame valid. Each cut costs a lot, so also limit how often and how small.
 - Feeds: [tools and humanoids](../concepts/tools-and-humanoids.md), [cframe and vectors](../concepts/cframe-and-vectors.md), [player input](../concepts/player-input.md), [security](../concepts/security.md)
 
 
@@ -317,7 +317,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 
 ## Greedy Meshing Algorithm
 [Watch](https://youtu.be/L6P86i5O9iU)
-- Voxel games join neighbouring blocks of the same kind into one larger part. In his example 256 parts became 163. [0:27](https://youtu.be/L6P86i5O9iU?t=27)
+- Voxel games join neighbouring blocks of the same kind into one larger part. In the example 256 parts became 163. [0:27](https://youtu.be/L6P86i5O9iU?t=27)
 - First join along Z, then join columns with the same length along X. A third axis works in the same way. [4:32](https://youtu.be/L6P86i5O9iU?t=272), [12:42](https://youtu.be/L6P86i5O9iU?t=762), [19:01](https://youtu.be/L6P86i5O9iU?t=1141)
 - Work on tables first and create the parts only at the end. [8:39](https://youtu.be/L6P86i5O9iU?t=519)
 - Fewer parts draw faster, but the calculation takes longer. When a block changes, it is simplest to build the chunk again. [19:01](https://youtu.be/L6P86i5O9iU?t=1141), [21:03](https://youtu.be/L6P86i5O9iU?t=1263)
@@ -336,7 +336,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 ## Compress / Optimize Datastore
 [Watch](https://youtu.be/ws3-gfJXw_U)
 - One key holds about 4 million characters. Measure with `#HttpService:JSONEncode(data)`. [0:24](https://youtu.be/ws3-gfJXw_U?t=24), [2:31](https://youtu.be/ws3-gfJXw_U?t=151)
-- Round numbers first. Saving 433507 for 433.507 also removes long decimal errors. In his test this went from about 70,000 to 176,000 parts in one key. [6:42](https://youtu.be/ws3-gfJXw_U?t=402), [8:47](https://youtu.be/ws3-gfJXw_U?t=527)
+- Round numbers first. Saving 433507 for 433.507 also removes long decimal errors. In the test this went from about 70,000 to 176,000 parts in one key. [6:42](https://youtu.be/ws3-gfJXw_U?t=402), [8:47](https://youtu.be/ws3-gfJXw_U?t=527)
 - Save x, y, z one after another in one list and not in a small table for each part. [10:50](https://youtu.be/ws3-gfJXw_U?t=650), [12:58](https://youtu.be/ws3-gfJXw_U?t=778)
 - Writing numbers with 90 different characters and joining them into one string gave about 297,000 parts. [15:00](https://youtu.be/ws3-gfJXw_U?t=900), [37:34](https://youtu.be/ws3-gfJXw_U?t=2254)
 - Some characters, such as the double quote, take two places in JSON. [21:05](https://youtu.be/ws3-gfJXw_U?t=1265)
@@ -361,7 +361,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 - One Script on the server and one LocalScript on the client load all modules. All game code is in modules. [0:25](https://youtu.be/YsXijBUUmmM?t=25), [12:51](https://youtu.be/YsXijBUUmmM?t=771)
 - First load all, then call `initialize` on all, then `initiate` on all. A module may use the others only in the last step. This fixes problems with the load order. [4:31](https://youtu.be/YsXijBUUmmM?t=271)
 - ReplicatedFirst is a good place for your own loading screen. [14:52](https://youtu.be/YsXijBUUmmM?t=892)
-- **Check:** he puts the modules in `_G`, which gives no autocomplete and hides mistakes in names. A normal `require` is safer.
+- **Check:** the video puts the modules in `_G`, which gives no autocomplete and hides mistakes in names. A normal `require` is safer.
 - Feeds: [project structure](../concepts/project-structure.md), [module scripts](../concepts/module-scripts.md)
 
 
@@ -409,7 +409,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 - `Motor6D.Transform` is applied to all motors together, just before the physics step. This is faster than changing `C0` or `C1` one by one. [0:25](https://youtu.be/BRYp2-rdpXQ?t=25)
 - Transform is not copied from the server to the clients. So each side can move the part in its own way. [2:28](https://youtu.be/BRYp2-rdpXQ?t=148)
 - Door example: the server only changes an `angle` attribute. Each client sees the change and tweens the door. The server jumps straight to the final angle, so its NPCs can walk through. [8:43](https://youtu.be/BRYp2-rdpXQ?t=523), [12:48](https://youtu.be/BRYp2-rdpXQ?t=768)
-- In his test 25 ms per frame for motors against 28 ms for `BulkMoveTo`. That is a small difference on one computer. The simpler code is the bigger gain. [16:55](https://youtu.be/BRYp2-rdpXQ?t=1015), [18:55](https://youtu.be/BRYp2-rdpXQ?t=1135)
+- In the test 25 ms per frame for motors against 28 ms for `BulkMoveTo`. That is a small difference on one computer. The simpler code is the bigger gain. [16:55](https://youtu.be/BRYp2-rdpXQ?t=1015), [18:55](https://youtu.be/BRYp2-rdpXQ?t=1135)
 - Feeds: [animation](../concepts/animation.md), [tweening](../concepts/tweening.md), [networking optimisation](../concepts/networking-optimisation.md), [performance](../concepts/performance.md)
 
 
@@ -432,5 +432,5 @@ The [full playlist](https://www.youtube.com/playlist?list=PLbar9g_csd57fT1C-2k1w
 ## ipairs vs pairs
 [Watch](https://youtu.be/Dpl7Ek29DRs)
 - `ipairs` goes through 1, 2, 3 in order. `pairs` goes through every key, and you may not depend on the order.
-- **Check:** he describes `ipairs` as a loop up to the length of the table. In fact it stops at the first `nil`. In new Luau code you can also write `for key, value in myTable do`.
+- **Check:** the video describes `ipairs` as a loop up to the length of the table. In fact it stops at the first `nil`. In new Luau code you can also write `for key, value in myTable do`.
 - Feeds: [tables and loops](../concepts/tables-and-loops.md)

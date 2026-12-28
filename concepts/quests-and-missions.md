@@ -22,7 +22,7 @@ A quest is **objective + quantity + reward**. "Collect 100 apples, get 50 gold."
 
 ## Help players find it
 
-Calamity has three good helpers: a short "Next" list on screen, a journal with a **Locate** button for each quest, person and place, and a key that marks what is near. One of them still lost a quest, because "follow the marks" pointed at marks he could not see. If a quest says *follow* or *find*, test it with somebody who has never been there.
+Calamity has three good helpers: a short "Next" list on screen, a journal with a **Locate** button for each quest, person and place, and a key that marks what is near. One of them still lost a quest, because "follow the marks" pointed at marks they could not see. If a quest says *follow* or *find*, test it with somebody who has never been there.
 
 ## Mission design for a pass
 

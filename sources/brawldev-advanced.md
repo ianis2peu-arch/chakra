@@ -90,7 +90,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - One tween can change several properties. [14:53](https://youtu.be/okbX_NtmEqc?t=893)
 - `Play` also continues a paused tween. `Cancel` stops it. [16:56](https://youtu.be/okbX_NtmEqc?t=1016)
 - `tween.Completed:Wait()` waits for the exact end. [19:04](https://youtu.be/okbX_NtmEqc?t=1144)
-- **Check:** the default easing is Quad and Out, not Sine and In as he guesses.
+- **Check:** the default easing is Quad and Out, not Sine and In as the video guesses.
 - Feeds: [tweening](../concepts/tweening.md)
 
 ## 13. UserInputService
@@ -107,7 +107,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - Bind an action only while it makes sense, for example when a tool is equipped, and unbind it afterwards. [8:31](https://youtu.be/gsA2_hlvfF0?t=511)
 - It can create a mobile button. You can set its title, image and position. [18:51](https://youtu.be/gsA2_hlvfF0?t=1131)
 - `BindActionAtPriority` decides which action gets a shared key. [14:39](https://youtu.be/gsA2_hlvfF0?t=879)
-- **Check:** he says priority goes from 0 to 100. It is any integer, and the default is 2000. For new projects the docs recommend the Input Action System.
+- **Check:** the video says priority goes from 0 to 100. It is any integer, and the default is 2000. For new projects the docs recommend the Input Action System.
 - Feeds: [player input](../concepts/player-input.md)
 
 ## 15. CFrames
@@ -115,7 +115,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - A CFrame is position and rotation together. `CFrame.Angles` uses radians, so convert with `math.rad`. [6:33](https://youtu.be/8Ycrq3yp-ME?t=393)
 - You combine CFrames with `*`, not `+`. `cf * CFrame.new(0, 0, -5)` moves in the object's own directions. [16:49](https://youtu.be/8Ycrq3yp-ME?t=1009)
 - `LookVector`, `RightVector` and `UpVector` are one-stud directions. Multiply one by a distance to move that way. [20:58](https://youtu.be/8Ycrq3yp-ME?t=1258)
-- **Check:** use `CFrame.lookAt` to face a point and `model:PivotTo()` to move a model. He says `*` and `ToWorldSpace` differ, but they give the same result.
+- **Check:** use `CFrame.lookAt` to face a point and `model:PivotTo()` to move a model. The video says `*` and `ToWorldSpace` differ, but they give the same result.
 - Feeds: [CFrames and vectors](../concepts/cframe-and-vectors.md)
 
 ## 16. Bindable events and functions
@@ -133,7 +133,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - Every call can fail, so wrap it in `pcall` and handle the failure. [19:04](https://youtu.be/TIZ3qsCX5S0?t=1144)
 - `UpdateAsync` reads and writes in one step, so it is safer when two servers write to one key. [29:26](https://youtu.be/TIZ3qsCX5S0?t=1766)
 - Keep related values in one table instead of many stores, and save at intervals, not on every change. [43:48](https://youtu.be/TIZ3qsCX5S0?t=2628)
-- **Check:** he says `pcall` tries again. It does not. It only catches the error, and you write the retry loop yourself. His example also gives 0 coins when loading fails, which can overwrite a real save. Mark the session as not loaded and do not save it.
+- **Check:** the video says `pcall` tries again. It does not. It only catches the error, and you write the retry loop yourself. The example also gives 0 coins when loading fails, which can overwrite a real save. Mark the session as not loaded and do not save it.
 - Feeds: [data stores](../concepts/data-stores.md)
 
 ## 18. Ordered data stores
@@ -150,7 +150,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - Create badges on the Creator Dashboard and copy the badge ID, which is not the image ID. [4:24](https://youtu.be/eYHgLbrCiTM?t=264)
 - Check `UserHasBadgeAsync` before awarding, and check `IsEnabled` from `GetBadgeInfoAsync`. [8:30](https://youtu.be/eYHgLbrCiTM?t=510)
 - The short form is `pcall(service.Method, service, args)`. Use a dot, and pass the service as the first argument. [16:47](https://youtu.be/eYHgLbrCiTM?t=1007)
-- **Check:** his final script awards the badge when the player already has it. The condition must be `not hasBadge`.
+- **Check:** the final script awards the badge when the player already has it. The condition must be `not hasBadge`.
 - Feeds: [progression and goals](../concepts/progression-and-goals.md)
 
 ## 20. Animations
@@ -178,7 +178,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - One server script sets `MarketplaceService.ProcessReceipt`. A table maps each product ID to its grant function. [6:36](https://youtu.be/n29WMYNTZHs?t=396)
 - Return `PurchaseGranted` only after the reward is given and saved. In every other case return `NotProcessedYet`, and Roblox will try again. [12:47](https://youtu.be/n29WMYNTZHs?t=767)
 - Save `PurchaseId`, so that a repeated receipt does not give the reward twice. [19:02](https://youtu.be/n29WMYNTZHs?t=1142)
-- **Check:** he grants the reward inside an `UpdateAsync` callback. Roblox can run that callback more than once. It is safer to change the reward and the purchase ID together in the player's own saved data.
+- **Check:** the video grants the reward inside an `UpdateAsync` callback. Roblox can run that callback more than once. It is safer to change the reward and the purchase ID together in the player's own saved data.
 - Feeds: [monetization](../concepts/monetization.md), [data stores](../concepts/data-stores.md)
 
 ## 23. String functions
@@ -195,7 +195,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - Multiply movement by `deltaTime`, so that speed is the same on slow and fast devices. [14:48](https://youtu.be/Sx6MB6mMsYo?t=888)
 - Disconnect the event when you no longer need it. [12:44](https://youtu.be/Sx6MB6mMsYo?t=764)
 - `IsStudio`, `IsServer` and `IsClient` tell a shared module where it is running. [27:16](https://youtu.be/Sx6MB6mMsYo?t=1636)
-- **Check:** he says RenderStepped and Stepped run more often than Heartbeat. Each runs once per frame and only the order differs. The docs now prefer `PreRender`, `PreSimulation` and `PostSimulation`.
+- **Check:** the video says RenderStepped and Stepped run more often than Heartbeat. Each runs once per frame and only the order differs. The docs now prefer `PreRender`, `PreSimulation` and `PostSimulation`.
 - Feeds: [task scheduler](../concepts/task-scheduler.md), [performance](../concepts/performance.md)
 
 ## 25. ReplicatedFirst and loading screens
@@ -203,7 +203,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - ReplicatedFirst reaches the client before everything else, so a custom loading screen goes there. [2:25](https://youtu.be/NIstQ3krceg?t=145)
 - Call `RemoveDefaultLoadingScreen`, clone your screen into PlayerGui, and destroy it when loading ends. [10:41](https://youtu.be/NIstQ3krceg?t=641)
 - `ContentProvider:PreloadAsync` takes a table. Use the index divided by the total as the bar's progress. [18:54](https://youtu.be/NIstQ3krceg?t=1134)
-- **Check:** he preloads every service in the game, which makes players wait. The docs say to preload only what the first screen needs.
+- **Check:** the video preloads every service in the game, which makes players wait. The docs say to preload only what the first screen needs.
 - Feeds: [performance](../concepts/performance.md), [onboarding](../concepts/onboarding.md)
 
 ## 26. TeleportService
@@ -221,7 +221,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - For team spawns, turn off `Neutral` and set `TeamColor`. `BrickColor` changes only the look. [8:50](https://youtu.be/2GI7tc6LHfw?t=530)
 - Set `player.Team`, and compare teams before dealing damage to stop friendly fire. [19:05](https://youtu.be/2GI7tc6LHfw?t=1145)
 - For team selection, the button fires a remote, and the server sets the team and calls `LoadCharacter`. [23:08](https://youtu.be/2GI7tc6LHfw?t=1388)
-- **Check:** his team door opens for everybody while it is open. Use collision groups to let only one team through.
+- **Check:** the team door opens for everybody while it is open. Use collision groups to let only one team through.
 - Feeds: [remotes](../concepts/remotes.md), [physics](../concepts/physics.md)
 
 ## 28. Time
@@ -229,7 +229,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - A Unix timestamp counts seconds from 1 January 1970 UTC. `DateTime.now().UnixTimestamp` gives the current one. [2:29](https://youtu.be/hbBLg9t_Hjc?t=149)
 - Build dates with `fromUniversalTime` and show them with `FormatLocalTime`. [12:49](https://youtu.be/hbBLg9t_Hjc?t=769)
 - Use `os.clock()` to measure how long code takes. [16:54](https://youtu.be/hbBLg9t_Hjc?t=1014)
-- **Check:** `tick()` is deprecated, but `os.time()` is fine for simple timestamps. His code redemption runs on the client. Check codes and dates on the server.
+- **Check:** `tick()` is deprecated, but `os.time()` is fine for simple timestamps. The code redemption runs on the client. Check codes and dates on the server.
 - Feeds: [Luau basics](../concepts/luau-basics.md), [liveops](../concepts/liveops.md)
 
 ## 29. Humanoid
@@ -246,7 +246,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - A subscription renews every month until the player cancels. Your account needs ID or phone verification to create one. [6:41](https://youtu.be/rmLBSnxGXQA?t=401)
 - The ID is a string that starts with `EXP-`, so keep the quotes. [8:42](https://youtu.be/rmLBSnxGXQA?t=522)
 - Check `GetUserSubscriptionStatusAsync` on join and again on `Players.UserSubscriptionStatusChanged`. [12:50](https://youtu.be/rmLBSnxGXQA?t=770)
-- A door opened by the server opens for everybody. He moves it to the client so that only the subscriber sees it open. [19:00](https://youtu.be/rmLBSnxGXQA?t=1140)
+- A door opened by the server opens for everybody. The video moves it to the client so that only the subscriber sees it open. [19:00](https://youtu.be/rmLBSnxGXQA?t=1140)
 - **Check:** an exploiter can open a client-side door. Valuable rewards still need a server check.
 - Feeds: [monetization](../concepts/monetization.md)
 
@@ -258,7 +258,7 @@ The [full playlist](https://www.youtube.com/playlist?list=PLQ1Qd31Hmi3WKkVHnadvh
 - Lower `MaxForce` so that a part cannot fly away. `Responsiveness` sets how fast it follows. [13:21](https://youtu.be/k7DuVZgDaFI?t=801), [16:40](https://youtu.be/k7DuVZgDaFI?t=1000)
 - Limits count from the start of each drag. For a drawer set `ReferenceInstance` to an anchored part, or the drawer moves further with every drag. [23:24](https://youtu.be/k7DuVZgDaFI?t=1404), [26:47](https://youtu.be/k7DuVZgDaFI?t=1607), [30:14](https://youtu.be/k7DuVZgDaFI?t=1814)
 - `DragStart`, `DragContinue` and `DragEnd` tell scripts what happens and which player does it. [30:14](https://youtu.be/k7DuVZgDaFI?t=1814), [33:30](https://youtu.be/k7DuVZgDaFI?t=2010)
-- `PermissionPolicy` decides who may drag. He names it but does not show it. [33:30](https://youtu.be/k7DuVZgDaFI?t=2010)
+- `PermissionPolicy` decides who may drag. The video names it but does not show it. [33:30](https://youtu.be/k7DuVZgDaFI?t=2010)
 - Feeds: [physics](../concepts/physics.md), [player input](../concepts/player-input.md)
 
 ## 32. Camera
