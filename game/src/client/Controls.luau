@@ -13,6 +13,7 @@ local Weapons = require(Shared.Data.Weapons)
 local Build = require(Shared.Rules.Build)
 local Poses = require(script.Parent.Poses)
 local Store = require(script.Parent.Store)
+local Ui = require(script.Parent.Ui)
 local Vfx = require(script.Parent.Vfx)
 
 local Controls = {
@@ -219,7 +220,7 @@ function Controls.start()
 	end
 	Controls.Actions.Block.Released:Connect(function() Net.Act:FireServer("Block", false) end)
 	Controls.Actions.Sprint.Released:Connect(function() Net.Act:FireServer("Sprint", false) end)
-	context.Parent = player:WaitForChild("PlayerGui")
+	context.Parent = Ui.screen("Input", 0) -- a respawn empties PlayerGui, except for screens that stay
 
 	Net.Push.OnClientEvent:Connect(function(kind, a, b)
 		if kind == "Impulse" then

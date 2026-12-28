@@ -166,6 +166,7 @@ end
 
 function Combat.heal(actor, amount: number)
 	if actor.dead or amount <= 0 then return end
+	if actor.humanoid.Health <= 0 then return end -- fell or reset: healing now would undo the death
 	actor.humanoid.Health = math.min(actor.humanoid.MaxHealth, actor.humanoid.Health + amount)
 end
 

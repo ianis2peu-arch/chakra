@@ -57,7 +57,7 @@ end
 local function light()
 	local color = Disciplines[pick.Discipline].Color
 	for _, item in stage:GetDescendants() do if item:IsA("PointLight") and item.Name == "Force" then item.Color = color end end
-	stage.Ring.Color = color
+	stage.Ring.Color = color:Lerp(Color3.new(), 0.65)
 end
 
 -- One option in the left list. The title is the whole choice, the details are on the right.
@@ -224,7 +224,7 @@ local function buildStage()
 	put("Graves", CFrame.new(-7, -0.4, 8) * CFrame.Angles(0, 0.4, 0), 0.8)
 	put("Candles", CFrame.new(-4, 0, 4.5), 0.8)
 	put("Candles", CFrame.new(4.6, 0, 5) * half, 0.7)
-	for _, spec in { { "Key", Vector3.new(-6, 8, -9), Color3.fromRGB(255, 226, 190), 0.6 }, { "Force", Vector3.new(7, 6, 6), C.Teal, 1.1 }, { "Force", Vector3.new(-7, 5, 7), C.Teal, 0.9 } } do
+	for _, spec in { { "Key", Vector3.new(-6, 8, -9), Color3.fromRGB(255, 226, 200), 0.75 }, { "Force", Vector3.new(7, 6, 6), C.Teal, 1.2 }, { "Force", Vector3.new(-7, 5, 7), C.Teal, 1 } } do
 		local lamp = part("Lamp", Vector3.one, CFrame.new(spec[2]), Color3.new(), Enum.Material.SmoothPlastic)
 		lamp.Transparency = 1
 		make("PointLight", { Name = spec[1], Color = spec[3], Range = 26, Brightness = spec[4], Parent = lamp })

@@ -114,7 +114,7 @@ local function piece(name: string, at: CFrame, scale: number, parent: Instance?)
 		a.Parent = parts[1]
 		a.WorldPosition = at * (v(l[1], l[2], l[3]) * scale)
 		local light = Instance.new("PointLight")
-		light.Color, light.Range, light.Brightness = Color3.fromHex(l[4]), math.min(60, l[5] * scale), l[6]
+		light.Color, light.Range, light.Brightness = Color3.fromHex(l[4]), math.min(60, l[5] * scale), l[6] * 0.6
 		light.Parent = a
 	end
 	return parts
@@ -161,12 +161,12 @@ local function placeMarkers()
 	local smith = marker("Smith", 26, -8, 6, 4)
 	smith:SetAttribute("Opens", "Weapons")
 	prompt(smith, "Trade", "Orla, smith")
-	local halvane = marker("Halvane", -44, 122, 5, 4)
+	local halvane = marker("Halvane", -55, 134, 5, 4)
 	halvane:SetAttribute("Opens", "Missions")
 	halvane:SetAttribute("Giver", "Halvane")
 	prompt(halvane, "Talk", "Instructor Halvane")
 	person("Orla", "Smith", 27, -5, 60)
-	person("HalvaneStands", "Instructor", -44, 122, 200)
+	person("HalvaneStands", "Instructor", -55, 134, 200)
 	ghost(world.Markers, "SparringRing", v(26, 6, 26), CFrame.new(ground(-52, 160, 1)))
 	marker("TrainingYard", -70, 150, 60)
 	marker("DuelSpot", -78, 144)
@@ -210,7 +210,7 @@ local function placeCamps()
 		{ "LanternWretch", 2, 16, 150, -215 }, { "LanternWretch", 1, 12, 140, -150 }, { "Mournling", 2, 14, -150, -250 },
 		{ "HuskSentinel", 2, 18, -262, -345, 40 }, { "HuskSentinel", 1, 8, -225, -305, 40 }, { "LanternWretch", 2, 20, -280, -300 }, { "HuskSentinel", 1, 6, 30, -520, 45 },
 	}
-	for i = 0, 2 do table.insert(camps, { "Dummy", 1, 0, -94 + 9 * i, 170 - 3 * i, 2 }) end
+	for i = 0, 2 do table.insert(camps, { "Dummy", 1, 0, -94 + 9 * i, 161 + i, 2 }) end
 	for _, c in camps do
 		local p = ghost(world.Camps, c[1], v(1, 1, 1), CFrame.new(ground(c[4], c[5])))
 		p:SetAttribute("Enemy", c[1])
@@ -223,25 +223,28 @@ end
 local function pool() -- a hand of still water over the chapel floor
 	local p = Instance.new("Part")
 	p.Name, p.Shape, p.Size = "Pool", Enum.PartType.Cylinder, v(0.2, 168, 168)
-	p.CFrame = CFrame.new(ground(30, -640, 0.35)) * CFrame.Angles(0, 0, rad(90))
-	p.Material, p.Color, p.Transparency, p.Reflectance = M.Glass, rgb(20, 46, 50), 0.35, 0.25
+	p.CFrame = CFrame.new(ground(30, -640, 0.6)) * CFrame.Angles(0, 0, rad(90))
+	p.Material, p.Color, p.Transparency, p.Reflectance = M.Glass, rgb(12, 40, 44), 0.45, 0.06
 	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
 	p.Parent = world.Props
 end
 
 local function mood()
-	Lighting.ClockTime, Lighting.GeographicLatitude = 17.75, 24
-	Lighting.Brightness, Lighting.ExposureCompensation = 1.5, 0
-	Lighting.Ambient, Lighting.OutdoorAmbient = rgb(40, 42, 52), rgb(74, 78, 92)
+	Lighting.ClockTime, Lighting.GeographicLatitude = 17.2, 30
+	Lighting.Brightness, Lighting.ExposureCompensation = 2, 0.4
+	Lighting.Ambient, Lighting.OutdoorAmbient = rgb(92, 96, 110), rgb(134, 138, 158)
 	Lighting.ColorShift_Top = rgb(255, 190, 140)
-	Lighting.EnvironmentDiffuseScale, Lighting.EnvironmentSpecularScale = 0.35, 0.5
+	Lighting.EnvironmentDiffuseScale, Lighting.EnvironmentSpecularScale = 0.5, 0.4
 	Lighting.GlobalShadows = true
 	local function effect(class: string, props)
 		local e = Lighting:FindFirstChildOfClass(class) or Instance.new(class)
 		for key, value in props do e[key] = value end
 		e.Parent = Lighting
 	end
-	effect("Atmosphere", { Density = 0.33, Offset = 0.05, Color = rgb(112, 118, 130), Decay = rgb(58, 52, 62), Glare = 0.1, Haze = 1.6 })
+	effect("Atmosphere", { Density = 0.36, Offset = 0, Color = rgb(140, 144, 158), Decay = rgb(92, 84, 92), Glare = 0, Haze = 2.4 })
+	local sky = { SunAngularSize = 6, MoonAngularSize = 0, StarCount = 0 } :: any -- plain grey on every side: the haze above takes its colour from the sky
+	for _, side in { "Bk", "Dn", "Ft", "Lf", "Rt", "Up" } do sky["Skybox" .. side] = "rbxasset://textures/ui/Scroll/scroll-middle.png" end
+	effect("Sky", sky)
 	effect("ColorCorrectionEffect", { Contrast = 0.12, Saturation = -0.1, Brightness = 0, TintColor = rgb(236, 238, 246) })
 	effect("BloomEffect", { Intensity = 0.55, Size = 22, Threshold = 1.4 })
 	effect("SunRaysEffect", { Intensity = 0.04, Spread = 0.5 })

@@ -14,6 +14,9 @@
       "KitData": { "$path": "src/kit" },
       "WorldData": { "$path": "src/world" }
     },
+    "Lighting": {
+      "$properties": { "Technology": "Future", "LightingStyle": "Realistic", "PrioritizeLightingQuality": true }
+    },
     "StarterPlayer": {
       "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
     },

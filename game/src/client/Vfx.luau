@@ -108,7 +108,7 @@ local function cut(model: Model, windup: number, color: Color3?, token: any)
 		if front.Magnitude < 0.1 then return end
 		local at = CFrame.fromMatrix(root.Position + up * 0.3, front.Unit:Cross(normal), normal, -front.Unit)
 		local size = reach / 5.4
-		Fx.piece("Fx_Slash", at, size * 0.9, size * 1.15, { Color = color or PALE, Core = PALE, Time = if heavy then 0.24 else 0.17, Spin = if math.random() < 0.5 then 2 else -2, Hold = 0.1 })
+		Fx.piece("Fx_Slash", at, size * 0.9, size * 1.15, { Color = color or PALE, Core = PALE, Clear = 0.25, Time = if heavy then 0.24 else 0.17, Spin = if math.random() < 0.5 then 2 else -2, Hold = 0.1 })
 	end)
 end
 
@@ -220,14 +220,16 @@ end
 -- Music follows the fight: InCombat comes from the server, a boss near you wins over everything.
 local function mood()
 	local character = player.Character
-	local boss = false
+	local boss = nil
 	local enemies = workspace:FindFirstChild("Enemies")
 	local root = rootOf(character)
 	if enemies and root then
 		for _, model in enemies:GetChildren() do
-			if model:GetAttribute("Boss") and model.PrimaryPart and (model.PrimaryPart.Position - root.Position).Magnitude < 90 then boss = true end
+			if model:GetAttribute("Boss") and model.PrimaryPart and (model.PrimaryPart.Position - root.Position).Magnitude < 90 then boss = model end
 		end
 	end
+	Fx.Boss = boss
+	player.CameraMinZoomDistance = if boss then 19 else 0.5
 	Sounds.mood(if boss then "Boss" elseif character and character:GetAttribute("InCombat") then "Fight" else "Air")
 end
 
@@ -496,7 +498,7 @@ end
 local zones = {}
 function On.Zone(at, radius, duration, force)
 	local color = if force ~= "" then colorOf(force) else Ui.C.Teal
-	local floor = plate(Vector3.new(0.1, 1, 1), CFrame.new(at + up * 0.12) * flatTurn, color, 0.82, Enum.PartType.Cylinder)
+	local floor = plate(Vector3.new(0.1, 1, 1), CFrame.new(at + up * 0.12) * flatTurn, color:Lerp(Color3.new(), 0.7), 0.6, Enum.PartType.Cylinder)
 	TweenService:Create(floor, TweenInfo.new(0.3), { Size = Vector3.new(0.1, radius * 2, radius * 2) }):Play()
 	Sounds.play(if Tone[force] then force else "Art", at)
 	breakOut(force, at, radius * 0.8)
@@ -582,9 +584,9 @@ function Vfx.start()
 				local turn = spin()
 				for k = 1, 14 do
 					local d = CFrame.Angles(0, turn + k * math.pi / 7, 0)
-					Fx.piece("Fx_Shard", CFrame.new(ring.centre + d.LookVector * ring.r) * d * CFrame.Angles(-0.35, 0, 0), Vector3.new(2, 0.5, 2), Vector3.new(1.1, 1.7, 1.1), { Color = if k % 2 == 0 then rgb(18, 40, 44) else Ui.C.Teal, Time = 0.3 })
+					Fx.piece("Fx_Shard", CFrame.new(ring.centre + d.LookVector * ring.r) * d * CFrame.Angles(-0.35, 0, 0), Vector3.new(2, 0.5, 2), Vector3.new(1.1, 1.7, 1.1), { Color = if k % 2 == 0 then rgb(18, 40, 44) else rgb(40, 128, 126), Time = 0.3 })
 				end
-				Fx.piece("Fx_Ring", CFrame.new(ring.centre + up * 0.4), Vector3.new(ring.r / 5, 2, ring.r / 5), Vector3.new(ring.r / 5 + ring.speed * 0.02, 2, ring.r / 5 + ring.speed * 0.02), { Color = Ui.C.Teal, Time = 0.16 })
+				Fx.piece("Fx_Ring", CFrame.new(ring.centre + up * 0.4), Vector3.new(ring.r / 5, 0.7, ring.r / 5), Vector3.new(ring.r / 5 + ring.speed * 0.02, 0.7, ring.r / 5 + ring.speed * 0.02), { Color = rgb(20, 74, 78), Core = rgb(60, 140, 138), Clear = 0.4, Time = 0.12 })
 			end
 			if ring.r > ring.range then table.remove(rings, i) end
 		end

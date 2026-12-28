@@ -167,9 +167,10 @@ Then run the checks. They catch wrong ids, missing numbers and odds that do not 
 |---|---|---|
 | Rules and content, 11 checks | Command bar: `print(require(game.ServerStorage.Tests)())` | 11 passed |
 | Saving, against a pretend data store | `tests-offline/save.luau` with a Luau runner | Passed |
-| Whole game | Played in Studio: creation, menus, First Light, Quiet the Wood, the trial, waves 1 to 3 of Hold the Stone, all three phases of Ossuin | Worked after fixes |
+| Whole game, current version | Driven in Studio with one player: creation, menu, respawn, all five weapons, arts of five forces, block, parry, feint, the trial with its rank-up scene, and The Drowned Bell from the board to the reward | Worked after fixes |
+| Missions, first version | First Light, Quiet the Wood and waves 1 to 3 of Hold the Stone. Their code did not change, the map and models did | Worked then |
 
-**Not tested:** two or more players, real data stores, phones and gamepads, load, the last wave of Hold the Stone, and the ends of Lamp Oil, Who Rang It?, Empty Armour and The Drowned Bell.
+**Not tested:** two or more players, real data stores, phones and gamepads, load, the arts of Gale beyond Upturn, how the sounds are mixed, the last wave of Hold the Stone, and the ends of Lamp Oil, Who Rang It? and Empty Armour.
 
 ## 9. Known shortcuts
 

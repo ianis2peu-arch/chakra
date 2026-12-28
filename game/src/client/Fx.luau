@@ -41,7 +41,7 @@ function Fx.piece(name: string, at: CFrame, from: any, to: any, o: any)
 	for i, p in parts do bases[i], centres[i] = p.Size, p:GetAttribute("Centre") end
 	table.insert(live, {
 		parts = parts, bases = bases, centres = centres, at = at, born = os.clock(), time = o.Time or 0.3, move = o.Move or Vector3.zero, spin = o.Spin or 0,
-		from = if typeof(from) == "Vector3" then from else Vector3.one * from, to = if typeof(to) == "Vector3" then to else Vector3.one * to, hold = o.Hold or 0.35,
+		from = if typeof(from) == "Vector3" then from else Vector3.one * from, to = if typeof(to) == "Vector3" then to else Vector3.one * to, hold = o.Hold or 0.35, clear = o.Clear or 0.08,
 	})
 end
 
@@ -63,7 +63,7 @@ local function stepPieces()
 		for k, part in p.parts do
 			part.Size = p.bases[k] * size
 			part.CFrame = at * CFrame.new(p.centres[k] * size)
-			part.Transparency = fade * fade
+			part.Transparency = p.clear + (1 - p.clear) * fade * fade
 		end
 	end
 end
@@ -201,7 +201,7 @@ function Fx.trail(model: Model, time: number, color: Color3?)
 		if typeof(i) ~= "number" then continue end
 		local dark = i % 2 == 1
 		t.Color = ColorSequence.new(if dark then INK:Lerp(color or INK, 0.45) else PALE:Lerp(color or PALE, 0.35), if dark then INK else color or PALE)
-		t.Transparency = NumberSequence.new(if dark then 0.35 else 0.05, 1)
+		t.Transparency = NumberSequence.new(if dark then 0.45 else 0.35, 1)
 		t.LightEmission = if dark then 0 else 0.35
 		t.Enabled = true
 	end
@@ -245,6 +245,25 @@ function Fx.shake(power: number) if not Fx.calm() then shake = math.min(1.6, mat
 -- The picture jumps closer for a moment.
 function Fx.punch(power: number) if not Fx.calm() then punch = math.max(punch, power) end end
 
+-- A boss is taller than the camera is high. While it stands between the camera and the fighter it turns to glass.
+local faded: Model? = nil
+local function seeThrough(boss: Model?, eye: Vector3, focus: Vector3)
+	local at = boss and boss.PrimaryPart and boss.PrimaryPart.Position
+	local hide = nil
+	if at then
+		local ray = focus - eye
+		local t = math.clamp((at - eye):Dot(ray) / ray:Dot(ray), 0, 1)
+		if t < 0.9 and (eye + ray * t - at).Magnitude < 7 then hide = boss end
+	end
+	if hide == faded then return end
+	for model, clear in { [faded or false] = 0, [hide or false] = 0.75 } :: any do
+		if model then
+			for _, p in model:GetDescendants() do if p:IsA("BasePart") then p.LocalTransparencyModifier = clear end end
+		end
+	end
+	faded = hide
+end
+
 local grade
 -- One black and white moment. Only for the blows that end something.
 function Fx.freeze(time: number)
@@ -269,6 +288,7 @@ function Fx.start()
 			local hit = workspace:Raycast(focus, eye - focus, solid)
 			if hit then camera.CFrame = camera.CFrame.Rotation + hit.Position + (focus - hit.Position).Unit * 0.6 end
 		end
+		seeThrough(Fx.Boss, camera.CFrame.Position, camera.Focus.Position)
 		if shake > 0.01 then
 			local t, p = os.clock() * 28, shake * shake
 			camera.CFrame *= CFrame.new(math.noise(t, 1) * p * 0.9, math.noise(t, 2) * p * 0.9, 0) * CFrame.Angles(0, 0, math.noise(t, 3) * p * 0.05)

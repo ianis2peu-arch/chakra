@@ -7,8 +7,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
 local KitLoader = {}
--- the order in kitlib.py
-local MATERIALS = { "Slate", "Wood", "WoodPlanks", "Metal", "CorrodedMetal", "Fabric", "Basalt", "Cobblestone", "Brick", "SmoothPlastic", "Neon", "Rock", "LeafyGrass", "Ground", "Leather", "Marble", "Limestone", "Pavement", "Glass", "Mud", "ClayRoofTiles", "RoofShingles", "Granite", "Foil", "Plaster", "Concrete", "Grass" }
+-- the order in kitlib.py; the sixth is cloth: these meshes carry no UVs and the Fabric texture draws them black
+local MATERIALS = { "Slate", "Wood", "WoodPlanks", "Metal", "CorrodedMetal", "SmoothPlastic", "Basalt", "Cobblestone", "Brick", "SmoothPlastic", "Neon", "Rock", "LeafyGrass", "Ground", "Leather", "Marble", "Limestone", "Pavement", "Glass", "Mud", "ClayRoofTiles", "RoofShingles", "Granite", "Foil", "Plaster", "Concrete", "Grass" }
 local BUDGET = 1 / 40 -- seconds of work before the server gets to breathe
 
 local pause = os.clock()
@@ -23,13 +23,14 @@ function KitLoader.unpack(text: string): buffer
 	return EncodingService:DecompressBuffer(EncodingService:Base64Decode(buffer.fromstring(text)), Enum.CompressionAlgorithm.Zstd)
 end
 
-local function build(b: buffer, folder: Folder)
+local function build(b: buffer, folder: Folder, isMap: boolean)
 	local at = 0
 	local function u8() at += 1 return buffer.readu8(b, at - 1) end
 	local function u16() at += 2 return buffer.readu16(b, at - 2) end
 	local function f32() at += 4 return buffer.readf32(b, at - 4) end
 	for _ = 1, u8() do
-		local material, _tint, length = MATERIALS[u8() + 1], u8(), u8()
+		local kind, _tint, length = u8() + 1, u8(), u8()
+		local material = MATERIALS[kind]
 		local group = buffer.readstring(b, at, length)
 		at += length
 		local lo, hi = Vector3.new(f32(), f32(), f32()), Vector3.new(f32(), f32(), f32())
@@ -38,8 +39,16 @@ local function build(b: buffer, folder: Folder)
 		local mesh = AssetService:CreateEditableMesh()
 		local vertex, color, seen = table.create(vertices), table.create(vertices), {}
 		for i = 1, vertices do vertex[i] = mesh:AddVertex(lo + Vector3.new(u16(), u16(), u16()) * step - centre) end
+		local lift = if not isMap or material == "Neon" then nil elseif kind == 6 then 45 else 38
+		local keep = if kind == 6 then 0.4 else 0.85
 		for i = 1, vertices do
-			local r, g, bl = u8() // 4 * 4, u8() // 4 * 4, u8() // 4 * 4
+			local r, g, bl = u8(), u8(), u8()
+			if lift then -- the baked shading is almost black in corners, too deep for dusk: raise the dark end, keep the hue
+				local most = math.max(r, g, bl, 1)
+				local k = (lift + most * keep) / most
+				r, g, bl = r * k, g * k, bl * k
+			end
+			r, g, bl = r // 4 * 4, g // 4 * 4, bl // 4 * 4
 			local key = r * 65536 + g * 256 + bl
 			local id = seen[key]
 			if not id then
@@ -59,7 +68,7 @@ local function build(b: buffer, folder: Folder)
 		mesh:Destroy()
 		local limb, channel = group:match("^([^|]*)|?(.*)$")
 		part.Name = if limb ~= "" then limb else "Mesh"
-		part.Material, part.Color, part.Anchored = Enum.Material[material], Color3.new(1, 1, 1), true
+		part.Material, part.Color, part.Anchored = Enum.Material[material], if material == "Neon" then Color3.new(0.6, 0.6, 0.6) else Color3.new(1, 1, 1), true
 		part.CanCollide, part.CanQuery, part.CanTouch, part.Massless = false, false, false, true
 		part.CastShadow = material ~= "Neon"
 		part:SetAttribute("Centre", centre)
@@ -88,7 +97,7 @@ function KitLoader.load(onStep: (number) -> ())
 		for _, pack in index[name].Pack do text ..= require(data["Pack" .. pack])[name] end
 		local folder = Instance.new("Folder")
 		folder.Name = name
-		build(KitLoader.unpack(text), folder)
+		build(KitLoader.unpack(text), folder, rank(name) == 1)
 		folder.Parent = store
 		onStep(i / #names)
 	end

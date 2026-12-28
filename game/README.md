@@ -3,6 +3,8 @@
 An original action RPG for Roblox, in Luau. This is milestone 1: a playable foundation.
 
 ![The first boss](docs/images/boss.jpg)
+![The Drownwood](docs/images/forest.jpg)
+![Kiln Breath, a fire art](docs/images/arts.jpg)
 
 | Read | For |
 |---|---|
