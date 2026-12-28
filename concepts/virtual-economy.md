@@ -23,6 +23,10 @@ Adding a 1,000G golden fish at 0.1% adds 1G per cast, which looks harmless. The 
 - An event shop with small temporary benefits
 - **Safest of all: a separate event currency that only works in the event shop.** The main economy is never touched.
 
+## Resets as a sink
+
+Calamity sells a skill tree reset for ¥100,000 and a stat reset for ¥250,000 of game money. It is a strong sink, because players always want to try something new. Keep the first one cheap, or beginners pay for a mistake they could not see. See [character builds](character-builds.md).
+
 ## Track from day one
 
 Who buys what, which actions create currency, earned against purchased amounts, what gets used and when. Roblox has economy events for this, see [analytics and KPIs](analytics-and-kpis.md).
@@ -33,4 +37,5 @@ Any remote that touches currency needs full validation. NaN, negative and huge n
 
 ## Sources
 
+- [Calamity player videos](../sources/calamity-videos.md)
 - [Balance virtual economies (docs)](https://create.roblox.com/docs/production/game-design/balance-virtual-economies)

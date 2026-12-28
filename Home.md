@@ -23,6 +23,7 @@ Decide what is fun and for whom, before you build much.
 - [Onboarding](concepts/onboarding.md)
 - [Progression and goals](concepts/progression-and-goals.md)
 - [Quests and missions](concepts/quests-and-missions.md)
+- [Character builds](concepts/character-builds.md)
 - [Virtual economy](concepts/virtual-economy.md)
 - [UI and UX design](concepts/ui-ux-design.md)
 
@@ -60,6 +61,7 @@ The parts players see and touch.
 - [GUI building](concepts/gui-building.md)
 - [Player input](concepts/player-input.md)
 - [Tools and humanoids](concepts/tools-and-humanoids.md)
+- [Combat design](concepts/combat-design.md)
 - [NPCs and pathfinding](concepts/npcs-and-pathfinding.md)
 - [Physics](concepts/physics.md)
 - [CFrames and vectors](concepts/cframe-and-vectors.md)
@@ -97,6 +99,12 @@ What to do when real players arrive.
 - [Season pass](concepts/season-pass.md)
 - [AI workflows in Studio](concepts/ai-workflows.md)
 
+## 8. Game study: Calamity
+
+One big new game, seen from the player side.
+
+- [Calamity player guide](concepts/calamity-guide.md)
+
 ## I have a problem
 
 | Problem | Read |
@@ -110,6 +118,8 @@ What to do when real players arrive.
 | My menu looks wrong on phones | [GUI building](concepts/gui-building.md), [UI and UX design](concepts/ui-ux-design.md) |
 | A script does nothing | [Debugging](concepts/debugging.md), [Client-server model](concepts/client-server-model.md) |
 | Moving things look jerky | [Tweening](concepts/tweening.md), [Physics](concepts/physics.md), [Networking optimisation](concepts/networking-optimisation.md) |
+| Fights feel unfair | [Combat design](concepts/combat-design.md), [Server authority](concepts/server-authority.md) |
+| All players make the same build | [Character builds](concepts/character-builds.md) |
 | Players do not buy anything | [Monetization](concepts/monetization.md), [Virtual economy](concepts/virtual-economy.md) |
 
 ## Sources
@@ -124,6 +134,7 @@ What to do when real players arrive.
 - [GnomeCode: Advanced Scripting Tutorials](sources/advanced-scripting-tutorials.md): 9 videos
 - [GnomeCode: Saving Player Data](sources/saving-player-data.md): 2 videos
 - [Suphi Kaner: Scripting Tutorials](sources/scripting-tutorials.md): 39 videos
+- [Calamity player videos](sources/calamity-videos.md): 6 videos
 - [Official Roblox and Luau docs](sources/roblox-docs.md)
 
 ## Graph

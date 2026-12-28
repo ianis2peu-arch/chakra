@@ -29,6 +29,11 @@ XP levels, seasonal XP, linear levels, character stats, collections with random 
 ## Pacing by arithmetic
 Price = what an average player earns per day × days you want it to last. At 100 coins a day, a 5-day house costs about 500.
 
+## Two bars instead of one
+Calamity has a level from fighting and a grade from an exam. The level gives points, the grade raises the maximum. So a player with many points still has a reason to do the exam. Danger: two bars need two explanations.
+
+Earned power feels better than given power. In Ten Shadows you must beat each creature before you may summon it. Keep a way out: one player stopped trying after many losses to the same one.
+
 ## When content runs out
 Rankings, rebirths, guilds, trading, and new content. Players become content for each other.
 
@@ -36,8 +41,8 @@ Rankings, rebirths, guilds, trading, and new content. Players become content for
 Apply it to new content. Locking things people already have makes them angry.
 
 ## Connects to
-- [Quests and missions](quests-and-missions.md), [Season pass](season-pass.md), [Virtual economy](virtual-economy.md), [LiveOps](liveops.md), [Analytics and KPIs](analytics-and-kpis.md), [Data stores](data-stores.md)
+- [Character builds](character-builds.md), [Quests and missions](quests-and-missions.md), [Season pass](season-pass.md), [Virtual economy](virtual-economy.md), [LiveOps](liveops.md), [Analytics and KPIs](analytics-and-kpis.md), [Data stores](data-stores.md)
 
 ## Sources
-- [Level Up series](../sources/level-up-essentials.md), [Developer stories](../sources/developer-stories.md)
+- [Level Up series](../sources/level-up-essentials.md), [Developer stories](../sources/developer-stories.md), [Calamity player videos](../sources/calamity-videos.md)
 - [Retention docs](https://create.roblox.com/docs/production/analytics/retention)

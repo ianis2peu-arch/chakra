@@ -1,12 +1,12 @@
 # Chakra: Roblox game development notes
 
-What 170 videos and the official Roblox and Luau docs teach about making a Roblox game, in short linked notes.
+What 176 videos and the official Roblox and Luau docs teach about making a Roblox game, in short linked notes.
 
 **Start with [Home](Home.md).**
 
 | Folder or file | What it is |
 |---|---|
-| [concepts/](concepts) | 49 short notes, one for each topic |
+| [concepts/](concepts) | 52 short notes, one for each topic |
 | [sources/](sources) | Notes for each video, with links to the right minute |
 | [Roblox map.canvas](<Roblox map.canvas>) | The map for Obsidian |
 | [graphify-out/](graphify-out) | The Graphify knowledge graph: `graph.html`, `graph.json` and a [report](graphify-out/GRAPH_REPORT.md) |
@@ -23,6 +23,7 @@ What 170 videos and the official Roblox and Luau docs teach about making a Roblo
 - **Check** marks advice in a video that is old, unsafe or different from the docs.
 - Roblox changes often. The docs were read in the state of 26 December 2026.
 - Numbers from videos are one person's test, not a promise.
+- The Calamity notes describe a game on its release day (28 December 2026). They use players' videos, the screens in them and fan wikis, not an official source.
 - The graph was made from the links in these notes. Only its three groups of ideas ("hyperedges") are a judgement.
 
 ## Covered
@@ -39,6 +40,7 @@ What 170 videos and the official Roblox and Luau docs teach about making a Roblo
 | [GnomeCode: Advanced Scripting Tutorials](sources/advanced-scripting-tutorials.md) | 9 |
 | [GnomeCode: Saving Player Data](sources/saving-player-data.md) | 2 |
 | [Suphi Kaner: Scripting Tutorials](sources/scripting-tutorials.md) | 39 |
+| [Calamity player videos (game study)](sources/calamity-videos.md) | 6 |
 | [Official docs](sources/roblox-docs.md) | - |
 
 ## Not covered

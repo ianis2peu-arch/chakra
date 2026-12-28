@@ -31,6 +31,7 @@ Everything the server changes goes to every player. Send less, and send it less 
 
 - What only the client calculates cannot be trusted. Damage, money and "is it near" stay on the server. See [security](security.md).
 - Measure first: Developer Console (F9), then Network.
+- For fights with parries, send players to near servers. See [combat design](combat-design.md).
 - Test with delay. Studio's Network Simulator (beta) adds latency and lost packets.
 
 ## Connects to

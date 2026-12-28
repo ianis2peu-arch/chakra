@@ -20,6 +20,10 @@ A quest is **objective + quantity + reward**. "Collect 100 apples, get 50 gold."
 - Drip currency so players can take part in the [economy](virtual-economy.md).
 - Carry a little story through flavour text.
 
+## Help players find it
+
+Calamity has three good helpers: a short "Next" list on screen, a journal with a **Locate** button for each quest, person and place, and a key that marks what is near. One of them still lost a quest, because "follow the marks" pointed at marks he could not see. If a quest says *follow* or *find*, test it with somebody who has never been there.
+
 ## Mission design for a pass
 
 - New missions unlock daily and reset daily.
@@ -37,5 +41,6 @@ Roblox ships a Missions feature package if you do not want to build this from ze
 
 ## Sources
 
+- [Calamity player videos](../sources/calamity-videos.md)
 - [Introduction to quest design (docs)](https://create.roblox.com/docs/production/game-design/introduction-to-quest-design)
 - [Season pass design (docs)](https://create.roblox.com/docs/production/game-design/season-pass-design)

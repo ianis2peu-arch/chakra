@@ -35,6 +35,14 @@ If a client reports the step, check on the server that the step number is valid.
 - Dragon Adventures told players to fly to a target that phones did not render. A beam and an arrow fixed it.
 - 99 Nights moved an ignored crafting board closer and put an exclamation mark on it.
 
+## Counterexample: 88 minutes of a new player
+A [solo run in Calamity](../sources/calamity-videos.md) shows leaks that numbers alone would not explain:
+- He skipped the tutorial guide, and learned about quick slots 46 minutes into the video.
+- Nine creation steps come before the first fight, and most cannot be undone.
+- He saved skill points and forgot basic strength, then lost to every group. The game did not warn him.
+
+Watch recordings of your own new players in the same way. Write down each minute where they say "what?".
+
 ## Connects to
 - [Analytics and KPIs](analytics-and-kpis.md), [Prototyping and playtesting](prototyping-and-playtesting.md), [Progression and goals](progression-and-goals.md), [UI and UX design](ui-ux-design.md), [Performance](performance.md)
 
