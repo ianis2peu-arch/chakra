@@ -37,7 +37,10 @@ flowchart LR
 | `src/server/` | ServerScriptService > **Server** | Script with ModuleScripts inside |
 | `src/client/` | StarterPlayer > StarterPlayerScripts > **Client** | LocalScript with ModuleScripts inside |
 | `src/tests/` | ServerStorage > **Tests** | ModuleScript |
-| `src/Health.server.luau` | StarterPlayer > StarterCharacterScripts > **Health** | Empty Script. Its name turns off Roblox's own healing |
+| `src/kit/` | ServerStorage > **KitData** | The 3D models as packed text, written by the Blender build |
+| `src/world/` | ServerStorage > **WorldData** | Ground heights and the place of every map piece |
+| `private/` (not in this public repository) | ReplicatedStorage > **Clips**, **Effects**, **CutsceneKit** | Motion clips, particle layers, cutscene camera |
+| made at start by `KitLoader` | ReplicatedStorage > **Kit** | Finished MeshParts, ready to clone |
 | made by `WorldBuilder` | Workspace > **World**, Terrain, Lighting | Map |
 | made at start by `Net` | ReplicatedStorage > **Remotes** | Five remotes |
 
@@ -49,7 +52,8 @@ Only two scripts start by themselves: **Server** and **Client**. They require th
 |---|---|
 | `Config` | Every tuning number that is not content |
 | `Net` | Creates or finds the remotes |
-| `Looks` | Builds hair, clothes, weapons and enemy bodies |
+| `Kit` | Clones a 3D piece |
+| `Looks` | Dresses an R6 skeleton in kit pieces: players, enemies, weapons |
 | `Data/*` | Disciplines, Lineages, Creation, Weapons, Enemies, Missions, Ranks, Stats, Statuses, Reactions, Settlements |
 | `Rules/Build` | Creation budget, stats, what may be learned |
 | `Rules/Progression` | Levels, caps, mastery |
@@ -61,13 +65,14 @@ Only two scripts start by themselves: **Server** and **Client**. They require th
 
 | Module | Job | Uses |
 |---|---|---|
-| `init` | Starts everything in order. Builds the map if it is missing | all |
+| `init` | Builds the models and the map, then starts everything in order | all |
+| `KitLoader` | Turns the packed models into MeshParts, once | none |
 | `DataService` | Load, save, session lock | none |
 | `CombatService` | Every fight: actors, strikes, arts, effects, projectiles | Shared |
 | `EnemyService` | Spawning, camps, thinking, boss phases | Combat |
 | `PlayerService` | Creation, spawning, growth, menu requests | Combat, Data |
 | `MissionService` | Contracts, steps, credit for kills | Combat, Enemy, Player |
-| `WorldBuilder` | Makes the map from code, always the same | none |
+| `WorldBuilder` | Makes terrain, places the pieces, invisible walls, lights and people | Kit |
 | `Limiter` | Stops message floods | none |
 | `DevTools` | Studio only: set level, move the player | Player |
 
@@ -79,8 +84,11 @@ Dependencies go one way. Combat knows nothing about contracts. It calls the func
 |---|---|
 | `Store` | The last state from the server. Screens listen to it |
 | `Controls` | Keyboard, gamepad and touch. Answers at once with motion |
-| `Poses` | Attack motion, written on the joints from code |
-| `Vfx` | Hits, warnings, projectiles, numbers, sound, camera shake |
+| `Poses` | Plays motion clips on the joints: stand, run, strikes, dodges, reactions, hit stop |
+| `Fx` | Building blocks: shard meshes, particle layers, blade trails, afterimages, camera |
+| `Vfx` | Which effect belongs to which event |
+| `Sounds` | Every sound: layers, takes, music by situation |
+| `Cutscene` | Boss intro, rank-up, the breath before an ultimate |
 | `Hud` | Everything visible during play |
 | `Menus` | The seven-tab window |
 | `Creation` | The character creation stage |
@@ -125,7 +133,13 @@ If step 2 or 3 fails, you saw a swing and nothing else happened.
 
 **What is still open.** Roblox lets each client move its own body. A cheater can therefore ignore knockback, or run somewhat faster than allowed, below the teleport limit. They cannot attack while stunned. Roblox's *Server Authority* mode closes this gap. It is a Workspace setting that must be chosen in Studio, and it changes how movement code is written, so it is the first technical task of milestone 2.
 
-## 5. Scale
+## 5. Models and motion without uploads
+
+- The models are made in Blender by script, packed as text, and turned into MeshParts by the **server** when it starts. Clients receive finished meshes. A client that builds them itself runs out of its mesh memory.
+- Clips are written on the joints every frame by the client. That allows speeding up, freezing (hit stop) and blending at any moment. The server knows only times: windup, extra cuts, recovery.
+- A published game needs *Experience Settings > Security > Allow Mesh / Image APIs*. Without it the models cannot be made.
+
+## 6. Scale
 
 - **Hits are math, not physics.** Loops over the fighters are cheaper than physics queries at this size, and do not depend on animation.
 - **Enemies think 8 times a second**, and camps exist only when a player is near.
@@ -134,7 +148,7 @@ If step 2 or 3 fails, you saw a swing and nothing else happened.
 
 The design target is 40 players and about 60 active enemies in a server. **This was not load-tested.** One player was tested. The first number to watch is the server's heartbeat time in the MicroProfiler.
 
-## 6. Adding content
+## 7. Adding content
 
 | To add | Edit | Code needed |
 |---|---|---|
@@ -147,7 +161,7 @@ The design target is 40 players and about 60 active enemies in a server. **This 
 
 Then run the checks. They catch wrong ids, missing numbers and odds that do not add up.
 
-## 7. Tests
+## 8. Tests
 
 | Test | How | Last result |
 |---|---|---|
@@ -157,8 +171,8 @@ Then run the checks. They catch wrong ids, missing numbers and odds that do not 
 
 **Not tested:** two or more players, real data stores, phones and gamepads, load, the last wave of Hold the Stone, and the ends of Lamp Oil, Who Rang It?, Empty Armour and The Drowned Bell.
 
-## 8. Known shortcuts
+## 9. Known shortcuts
 
-- Attack motion comes from code, and sounds are Roblox's stock files. Replace a pose by playing an authored track in `Poses.play`.
 - Enemies walk straight at you and sidestep obstacles. Indoor areas will need `PathfindingService`.
-- The map is made of parts. An artist can replace pieces, as long as the names in `World.Markers` and `World.Sets` stay.
+- The models are built again at every server start, which takes a while. Uploading them once as assets removes the wait and the security setting.
+- Without the files of `private/` the game runs, but bodies do not move their limbs, and scenes and particle layers are missing.

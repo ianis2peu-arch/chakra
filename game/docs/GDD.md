@@ -191,12 +191,15 @@ From rank Sworn you hold a second discipline. At Ascendant, two mastered forces 
 | Heavy | R | Slow, drains guard | Easy to parry |
 | Launcher | Space + strike, from the second hit | Throws the enemy up; follow and strike in the air | Ends your chain |
 | Block | F | Takes guard, not health, from the front | Guard can break: 1.6 s stunned |
+| Feint | Right mouse during the raise of a swing | Calls the swing off and baits a perfect block | 12 stamina |
 | Perfect block | F at most 0.22 s before the hit | Stuns the attacker for 0.95 s, gives 18 Flow | Mashing does not work: a second press within 0.65 s cannot parry |
 | Dash | Q | 17 studs, cannot be hit for 0.24 s | 20 stamina, 1.1 s wait |
 | Sprint | Shift | Faster running | Stamina |
 | Arts | 1 to 5 | Section 7 | Chakra and cooldown |
 
 **The beat.** Each strike has a moment when the next one is ready. Press in that moment (0.13 s) and the chain builds up to four stacks, each with 8% more damage and more Flow. A small ring on screen closes on the moment. Pressing late is still fine, so beginners lose nothing.
+
+**Weight.** Both fighters stand still for a moment when a blow lands: 0.08 s for a light one, 0.16 s for a heavy one. The blow that ends a fight turns the picture grey for an instant. All camera effects can be turned off.
 
 **Flow** is the wheel in the corner. It fills when you hit, parry and keep the beat, and drains when you do nothing or get hit. It pays for ultimates.
 
@@ -211,8 +214,10 @@ From rank Sworn you hold a second discipline. At Ascendant, two mastered forces 
 | Weapon | Style | Status |
 |---|---|---|
 | Bare hands | 5 fast hits, every third drains guard | **Built** |
-| Blade | Even, last cut opens a wound | **Built** |
-| Spear | Long and narrow | **Built** |
+| Ferryman's Blade | Even, last cut opens a wound | **Built** |
+| Reed Spear | Long and narrow | **Built** |
+| Heron Edge (katana) | Many quick cuts, some of them double | **Built** |
+| Gravewarden (great blade) | Slow and wide, breaks guards | **Built** |
 | Twin hooks (dual) | Fast; heavy pulls you to the enemy | M2 |
 | Bell staff | Wide sweeps that give allies Flow | M2 |
 | Reed bow (ranged) | Weak up close; a held shot on the beat pierces | M2 |
@@ -337,10 +342,10 @@ Access: the game follows the device's reduced motion setting. Warnings differ in
 
 | Milestone | Contents | Done when |
 |---|---|---|
-| **M1 Foundation (this one)** | Creation, combat, 6 disciplines, 24 lineages, 3 weapons, 8 contracts, 4 enemies, 1 boss, first rank trial, saving, menus | A new player can go from creation to beating Ossuin |
-| M2 First settlements | Kaivara and Thessimere, rank Sworn, second discipline, three weapons, escort, protection and exploration, inventory, drawn map, authored animation and sound | 20 testers, and 40% come back the next day |
+| **M1 Foundation (this one)** | Creation, combat, 6 disciplines, 24 lineages, 5 weapons, 8 contracts, 4 enemies, 1 boss, first rank trial, saving, menus | A new player can go from creation to beating Ossuin |
+| M2 First settlements | Kaivara and Thessimere, rank Sworn, second discipline, three weapons, escort, protection and exploration, inventory, drawn map | 20 testers, and 40% come back the next day |
 | M3 The living world | Oruun and Veyrhal, events, tournaments, echo arts, open player fights, secret missions | 40 players in a server at a steady 60 updates a second |
 | M4 Awakening | Ilmarrow and Dunmarch, awakenings, fusions, forbidden arts, border war | Every lineage wins 45 to 55% of equal duels |
 | M5 The Axle | Wheelborn, world bosses, story end | |
 
-**Biggest risks.** Combat feel depends on authored animation and sound, which M1 replaces with code-made poses and Roblox's stock sounds. Balance across 24 lineages needs real players. The art budget for six settlements is the largest cost in the plan.
+**Biggest risks.** Balance across 24 lineages needs real players. The art budget for six settlements is the largest cost in the plan.

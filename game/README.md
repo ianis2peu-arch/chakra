@@ -11,20 +11,20 @@ An original action RPG for Roblox, in Luau. This is milestone 1: a playable foun
 
 ## Play it in Studio
 
-**Easiest:** open a new Baseplate in Roblox Studio, and delete the baseplate and spawn. Then:
+**Easiest:** open the ready file `Chakra.rbxl` in Roblox Studio and press **Play**. It has everything. The first start takes a while, because the server builds the models.
 
-1. Turn on *File > Game Settings > Security > Allow HTTP Requests*. (The place must be saved to Roblox for this setting to show.)
-2. Open the command bar with *View > Command Bar*.
-3. Paste all of [`tools/sync.luau`](tools/sync.luau) and press Enter. This puts every script in its place.
-4. Optional, to see the map while editing: `require(game.ServerScriptService.Server.WorldBuilder).build()`. Without it, the map is made when the game starts.
-5. Press **Play**.
+**From this repository, with Rojo:** `rojo build game/default.project.json -o Chakra.rbxl`, or `rojo serve` while you work.
 
-**With Rojo:** `rojo build game/default.project.json -o Chakra.rbxlx`, or `rojo serve` while you work.
+The motion clips, particle layers and cutscene camera are made by others and may not be passed on, so they are not in this public repository. They belong in `game/private/` (`Clips`, `Effects`, `CutsceneKit`). Without them the game runs, but bodies do not move their limbs.
+
+## Publish it
+
+1. *File > Publish to Roblox*.
+2. *File > Experience Settings > Security > Allow Mesh / Image APIs*. Without this there is no map and no bodies.
 
 ## Turn on saving
 
-1. *File > Publish to Roblox*.
-2. *Game Settings > Security > Enable Studio Access to API Services*.
+*Experience Settings > Security > Enable Studio Access to API Services*, in a published place.
 
 Until then the game says "Not saved", and progress is lost when you press Stop.
 
@@ -35,6 +35,7 @@ Until then the game says "Not saved", and progress is lost when you press Stop.
 | Strike | Left mouse | X |
 | Launcher | Space + strike, from the second hit | A + X |
 | Heavy | R | Y |
+| Feint | Right mouse, while a swing is raised | Down |
 | Block, perfect block | F | L1 |
 | Dash | Q | B |
 | Sprint | Left Shift | L3 |
@@ -57,3 +58,11 @@ local me = game.Players:GetPlayers()[1]
 game.ServerStorage.Dev:Invoke("Set", me, { Level = 10, Rank = 2, StatPoints = 60, ArtPoints = 12 })
 game.ServerStorage.Dev:Invoke("Go", me, "BellArena")
 ```
+
+## Credits
+
+- Fist motion clips by **fwjelaa** (FWJ Studios). Used with credit.
+- Cutscene camera from **KomaCutscenes**.
+- Particle layers collected by KomaCutscenes. They belong to the people who shared them; where known: MysticSlashOs, Vortexes, Tosic, FireBall OpenSource, Lightning, TornadoOs, Skyrim Healing, ereee, PortalOpenSource, lightningburst, yinandchang, Cinnamon, bloody orbs.
+- Sounds: Pro Sound Effects and APM Music, from Roblox's licensed library.
+- Models and map: made for this game with the roblox-map-builder skill.
