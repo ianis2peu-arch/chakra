@@ -5,8 +5,10 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage.Shared
 local Data = require(Shared.Data.Creation)
 local Disciplines = require(Shared.Data.Disciplines)
+local Kit = require(Shared.Kit)
 local Looks = require(Shared.Looks)
 local Build = require(Shared.Rules.Build)
+local Poses = require(script.Parent.Poses)
 local Menus = require(script.Parent.Menus)
 local Store = require(script.Parent.Store)
 local Ui = require(script.Parent.Ui)
@@ -41,20 +43,14 @@ local function body()
 	task.spawn(function()
 		task.wait(0.05) -- several choices in one frame make one body
 		if token ~= bodyToken then return end
-		local new = Looks.rig(Looks.describe(pick.Look))
-		if token ~= bodyToken or not gui.Enabled then return new:Destroy() end
-		Looks.dress(new, pick.Look, Build.Lineage[pick.Lineage].Mark)
-		if pick.Origin == "Deserter" then Looks.arm(new, "Blade") end
+		if not gui.Enabled then return end
+		local new = Looks.player(pick.Look, Build.Lineage[pick.Lineage].Mark, if pick.Origin == "Deserter" then "Blade" else "Fists")
 		new.PrimaryPart.Anchored = true
-		new:FindFirstChildOfClass("Humanoid").DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 		if model then model:Destroy() end
 		model = new
-		new:PivotTo(STAGE * CFrame.new(0, 3.2, 0))
+		new:PivotTo(STAGE * CFrame.new(0, 3, 0))
 		new.Parent = stage
-		local animate = new:FindFirstChild("Animate")
-		local idle = animate and animate:FindFirstChild("idle")
-		local animation = idle and idle:FindFirstChildOfClass("Animation")
-		if animation then new:FindFirstChildOfClass("Humanoid"):FindFirstChildOfClass("Animator"):LoadAnimation(animation):Play() end
+		Poses.watch(new)
 	end)
 end
 
@@ -219,10 +215,15 @@ local function buildStage()
 	part("Ring", Vector3.new(0.3, 9, 9), CFrame.new(0, -0.05, 0) * turn, C.Teal, Enum.Material.Neon, Enum.PartType.Cylinder)
 	part("Disc", Vector3.new(0.3, 8.6, 8.6), CFrame.new(0, 0, 0) * turn, Color3.fromRGB(54, 50, 58), Enum.Material.Slate, Enum.PartType.Cylinder)
 	part("Back", Vector3.new(90, 60, 1), CFrame.new(0, 14, 24), Color3.fromRGB(16, 15, 21), Enum.Material.SmoothPlastic).CastShadow = false
-	for i = 0, 11 do -- the broken wheel behind the character
-		if i ~= 2 then part("Rim", Vector3.new(4.4, 1.6, 1.2), CFrame.new(0, 7, 14) * CFrame.Angles(0, 0, math.rad(i * 30)) * CFrame.new(0, 8, 0), Color3.fromRGB(70, 64, 70), Enum.Material.Slate) end
-		if i % 2 == 0 then part("Spoke", Vector3.new(0.5, 7, 0.5), CFrame.new(0, 7, 14) * CFrame.Angles(0, 0, math.rad(i * 30)) * CFrame.new(0, 4, 0), Color3.fromRGB(96, 84, 70), Enum.Material.Wood) end
-	end
+	local function put(name, cf, scale) Kit.put(name, STAGE * cf, scale, stage) end -- the shore behind the character
+	local half = CFrame.Angles(0, math.pi, 0)
+	put("GothicArch", CFrame.new(0, -1, 13) * half, 0.75)
+	put("DeadTree_A", CFrame.new(-11, -1, 17), 0.7)
+	put("DeadTree_C", CFrame.new(13, -1, 18) * half, 0.6)
+	put("Statue", CFrame.new(9.5, -1, 11) * CFrame.Angles(0, 0.6, 0), 0.6)
+	put("Graves", CFrame.new(-7, -0.4, 8) * CFrame.Angles(0, 0.4, 0), 0.8)
+	put("Candles", CFrame.new(-4, 0, 4.5), 0.8)
+	put("Candles", CFrame.new(4.6, 0, 5) * half, 0.7)
 	for _, spec in { { "Key", Vector3.new(-6, 8, -9), Color3.fromRGB(255, 226, 190), 0.6 }, { "Force", Vector3.new(7, 6, 6), C.Teal, 1.1 }, { "Force", Vector3.new(-7, 5, 7), C.Teal, 0.9 } } do
 		local lamp = part("Lamp", Vector3.one, CFrame.new(spec[2]), Color3.new(), Enum.Material.SmoothPlastic)
 		lamp.Transparency = 1
@@ -247,7 +248,7 @@ local function open()
 		local near = STEPS[step] == "Appearance"
 		local goal = STAGE * CFrame.lookAt(Vector3.new(0, if near then 5 else 4.6, if near then -8.5 else -13), Vector3.new(0, if near then 4.4 else 3.6, 0))
 		cam.CFrame = if os.clock() - from < 0.1 then goal else cam.CFrame:Lerp(goal, 0.12)
-		if model and model.PrimaryPart then model:PivotTo(STAGE * CFrame.new(0, model.PrimaryPart.Size.Y / 2 + model:FindFirstChildOfClass("Humanoid").HipHeight + 0.15, 0) * CFrame.Angles(0, math.sin((os.clock() - from) * 0.4) * 0.5, 0)) end
+		if model and model.PrimaryPart then model:PivotTo(STAGE * CFrame.new(0, 3.15, 0) * CFrame.Angles(0, math.sin((os.clock() - from) * 0.4) * 0.5, 0)) end
 	end)
 end
 

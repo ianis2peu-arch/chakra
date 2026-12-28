@@ -2,12 +2,28 @@
   "name": "Chakra",
   "tree": {
     "$className": "DataModel",
-    "ReplicatedStorage": { "Shared": { "$path": "src/shared" } },
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" },
+      "Clips": { "$path": { "optional": "private/Clips" } },
+      "Effects": { "$path": { "optional": "private/Effects" } },
+      "CutsceneKit": { "$path": { "optional": "private/CutsceneKit" } }
+    },
     "ServerScriptService": { "Server": { "$path": "src/server" } },
-    "ServerStorage": { "Tests": { "$path": "src/tests" } },
+    "ServerStorage": {
+      "Tests": { "$path": "src/tests" },
+      "KitData": { "$path": "src/kit" },
+      "WorldData": { "$path": "src/world" }
+    },
     "StarterPlayer": {
-      "StarterPlayerScripts": { "Client": { "$path": "src/client" } },
-      "StarterCharacterScripts": { "Health": { "$path": "src/Health.server.luau" } }
+      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+    },
+    "Workspace": {
+      "$properties": {
+        "StreamingEnabled": true,
+        "StreamingMinRadius": 256,
+        "StreamingTargetRadius": 1024,
+        "FallenPartsDestroyHeight": -200
+      }
     }
   }
 }

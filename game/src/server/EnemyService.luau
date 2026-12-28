@@ -25,9 +25,9 @@ local flat = Vector3.new(1, 0, 1)
 function EnemyService.spawn(id: string, position: Vector3, opts: any?): any
 	local data = Enemies[id]
 	opts = opts or {}
-	local model = Looks.enemy(id)
+	local model = Looks.enemy(id, data.Scale)
 	local ground = Combat.groundAt(position)
-	model:PivotTo(CFrame.new(ground + Vector3.new(0, 3.2 * data.Scale, 0)) * CFrame.Angles(0, rng:NextNumber(0, 6.28), 0))
+	model:PivotTo(CFrame.new(ground + Vector3.new(0, 3.1 * data.Scale, 0)) * CFrame.Angles(0, rng:NextNumber(0, 6.28), 0))
 	model.Parent = folder
 	local humanoid = model:FindFirstChildOfClass("Humanoid") :: Humanoid
 	for _, state in { "Climbing", "Swimming", "Seated", "FallingDown", "Ragdoll" } do
@@ -55,17 +55,6 @@ function EnemyService.spawn(id: string, position: Vector3, opts: any?): any
 	actor.id, actor.data, actor.opts, actor.home = id, data, opts, ground
 	actor.phase, actor.nextMove, actor.nextThink = 0, 0, os.clock() + 0.6
 	actor.side = if rng:NextNumber() < 0.5 then 1 else -1
-	local animator = humanoid:FindFirstChildOfClass("Animator")
-	if animator and model:FindFirstChild("Run") and model:FindFirstChild("Idle") then
-		local run, idle = animator:LoadAnimation(model.Run), animator:LoadAnimation(model.Idle)
-		run.Looped, idle.Looped = true, true
-		run.Priority, idle.Priority = Enum.AnimationPriority.Movement, Enum.AnimationPriority.Idle
-		if data.Speed > 0 then idle:Play() end
-		humanoid.Running:Connect(function(speed)
-			if speed > 1 and not run.IsPlaying then run:Play(0.15) elseif speed <= 1 and run.IsPlaying then run:Stop(0.2) end
-			if run.IsPlaying then run:AdjustSpeed(speed / (14 * data.Scale)) end
-		end)
-	end
 	table.insert(all, actor)
 	return actor
 end
@@ -150,6 +139,20 @@ local function bossPhase(actor)
 	end
 end
 
+-- Everyone near sees the boss wake, once per visit to the server. Nobody can be hit until the scene is over.
+local seen = setmetatable({}, { __mode = "k" }) :: any
+local INTRO = 7.2
+local function intro(actor, now: number)
+	for _, other in Combat.Actors do
+		if not other.player or seen[other.player] or (other.root.Position - actor.root.Position).Magnitude > 130 then continue end
+		seen[other.player] = true
+		other.iframes = now + INTRO
+		actor.introUntil, actor.iframes = now + INTRO, now + INTRO
+		face(actor, other.root.Position)
+		Net.Push:FireClient(other.player, "Scene", actor.id, actor.model)
+	end
+end
+
 local function think(actor, now: number)
 	local humanoid, root, data = actor.humanoid, actor.root, actor.data
 	if not root.Parent then return end
@@ -165,8 +168,16 @@ local function think(actor, now: number)
 		if actor.action then humanoid:Move(Vector3.zero) end
 		return
 	end
+	if now < (actor.introUntil or 0) then
+		humanoid:Move(Vector3.zero)
+		return
+	end
 	local target = pickTarget(actor)
 	actor.target = target
+	if data.Boss and target and not actor.met then
+		actor.met = true
+		intro(actor, now)
+	end
 	if not target then
 		actor.blocking = false
 		local away = ((actor.home - root.Position) * flat).Magnitude

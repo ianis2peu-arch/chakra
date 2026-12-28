@@ -98,6 +98,8 @@ function PlayerService.rankUp(player: Player, rank: number)
 	if not char or rank ~= char.Rank + 1 or not Ranks[rank] then return end
 	char.Rank = rank
 	refresh(player)
+	local actor = Combat.ofPlayer(player)
+	if actor then actor.iframes = os.clock() + 4.6 end -- nobody is hit while the scene plays
 	Net.Push:FireClient(player, "Rank", rank)
 end
 
@@ -130,25 +132,21 @@ end
 local function spawnCharacter(player: Player, at: Vector3?)
 	local char = character(player)
 	if not char then return end
-	player:LoadCharacterWithHumanoidDescriptionAsync(Looks.describe(char.Look))
-	local model = player.Character
-	if not model then return end
-	local humanoid = model:WaitForChild("Humanoid", 10) :: Humanoid
-	local root = model:WaitForChild("HumanoidRootPart", 10)
-	if not (humanoid and root) or player.Character ~= model then return end
-	model.PrimaryPart = root
 	local lineage = Build.Lineage[char.Lineage]
-	Looks.dress(model, char.Look, lineage.Mark)
-	Looks.arm(model, char.Weapon)
+	local model = Looks.player(char.Look, lineage.Mark, char.Weapon)
+	local humanoid = model:FindFirstChildOfClass("Humanoid") :: Humanoid
+	model.Name = player.Name
 	humanoid.DisplayName = char.Name
-	humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
-	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
-	humanoid.BreakJointsOnDeath = false
 	humanoid.UseJumpPower = false
 	for _, part in model:GetDescendants() do
 		if part:IsA("BasePart") then part.CollisionGroup = "Actors" end
 	end
 	model:PivotTo(CFrame.new(at or PlayerService.stonePosition(char.Stones[#char.Stones])))
+	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
+	local old = player.Character
+	player.Character = model
+	model.Parent = workspace
+	if old then old:Destroy() end
 	local actor = Combat.add(model, {
 		Team = "Sworn", Name = char.Name, Level = char.Level, Player = player, Char = char,
 		Derived = Build.derive(char), Trait = lineage.Trait,

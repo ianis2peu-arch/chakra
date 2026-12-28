@@ -314,7 +314,7 @@ function Draw.Weapons(char)
 	local list = column(0, 920, 9)
 	heading(list, "Weapons")
 	note(list, "Buy at the smith in the hamlet. You can change weapon at any time outside a swing.")
-	for _, id in { "Fists", "Blade", "Spear" } do
+	for _, id in { "Fists", "Blade", "Spear", "Katana", "Great" } do
 		local weapon = Weapons[id]
 		local owned = table.find(char.Weapons, id)
 		local total, time = 0, 0

@@ -379,7 +379,7 @@ function Combat.strike(attacker, target, hit): string
 	local leech = (hit.Leech or 0) + mod(attacker, "leech", ctx)
 	Combat.heal(attacker, damage * leech)
 
-	fx(at, nil, "Hit", target.model, attacker.model, damage, hit.Force or "", reacted and reacted.Name or "", hit.Beat or 0)
+	fx(at, nil, "Hit", target.model, attacker.model, damage, hit.Force or "", reacted and reacted.Name or "", hit.Beat or 0, held)
 	for _, fn in Combat.OnHit do fn(attacker, target, damage, hit) end
 	wound(attacker, target, damage, now)
 	return "Hit"
@@ -511,12 +511,14 @@ end
 ----------------------------------------------------------------------
 -- Actions: windup, hit, recover. Stored on the actor, so a stun cancels them by clearing one field.
 ----------------------------------------------------------------------
-local function begin(actor, pose: string, windup: number, recover: number, onHit: () -> (), now: number, slow: boolean?)
+local function begin(actor, pose: string, windup: number, recover: number, onHit: () -> (), now: number, slow: boolean?, more: { number }?)
 	actor.blocking = false
 	actor.sprinting = false
-	actor.action = { hitAt = now + windup, endAt = now + windup + recover, onHit = onHit, slow = slow ~= false }
-	actor.readyAt = now + windup + recover
-	fx(actor.root.Position, actor.player, "Pose", actor.model, pose, windup, recover)
+	local last = now + windup
+	for _, gap in more or {} do last += gap end
+	actor.action = { hitAt = now + windup, endAt = last + recover, onHit = onHit, slow = slow ~= false, more = more, count = 0 }
+	actor.readyAt = last + recover
+	fx(actor.root.Position, actor.player, "Pose", actor.model, pose, windup, last - now - windup + recover)
 end
 
 local function free(actor, now): boolean
@@ -548,7 +550,8 @@ function Acts.Light(actor, up, now)
 		sweep(actor, hit, function(other)
 			return Hit.inBox(from, other.root.Position, step.Reach + C.ReachSlack, step.Width, other.radius)
 		end)
-	end, now)
+	end, now, true, step.More)
+	actor.action.weapon = true
 	if last then
 		actor.chain = 0
 		actor.chainReadyAt = actor.readyAt + (if launch then 0.1 else C.ChainCooldown)
@@ -557,16 +560,28 @@ end
 
 function Acts.Heavy(actor, _, now)
 	if now < actor.chainReadyAt then return end
-	local heavy = Weapons[actor.char.Weapon].Heavy
-	actor.chain = 0
+	local heavy, beat = Weapons[actor.char.Weapon].Heavy, actor.beat
+	actor.chain, actor.beat = 0, 0
 	begin(actor, heavy.Pose, heavy.Windup, heavy.Recover, function()
 		local from = look(actor)
-		sweep(actor, { Damage = heavy.Damage, Scale = "weapon", Guard = heavy.Guard, Knock = heavy.Knock, Slam = true, Beat = actor.beat }, function(other)
+		sweep(actor, { Damage = heavy.Damage, Scale = "weapon", Guard = heavy.Guard, Knock = heavy.Knock, Slam = true, Beat = beat }, function(other)
 			return Hit.inBox(from, other.root.Position, heavy.Reach + C.ReachSlack, heavy.Width, other.radius)
 		end)
-		actor.beat = 0
-	end, now)
+	end, now, true, heavy.More)
+	actor.action.weapon = true
 	actor.chainReadyAt = actor.readyAt + 0.15
+end
+
+-- Calls off a swing before it lands. Costs stamina, keeps the place in the chain, and baits a perfect block.
+function Acts.Feint(actor, _, now)
+	local action = actor.action
+	if not (action and action.onHit and action.count == 0 and action.weapon) or now > action.hitAt - 0.04 or actor.stamina < C.FeintStamina then return end
+	actor.stamina -= C.FeintStamina
+	actor.staminaAt = now
+	actor.action, actor.buffered = nil, nil
+	actor.readyAt = now + C.FeintRecover
+	actor.chainReadyAt = math.min(actor.chainReadyAt, actor.readyAt)
+	fx(actor.root.Position, actor.player, "Feint", actor.model)
 end
 
 function Acts.Dash(actor, direction, now)
@@ -590,6 +605,7 @@ function Combat.cast(actor, art, target, now: number): (boolean, string?)
 	local cooldown = art.Cooldown * math.max(0.4, 1 + mod(actor, "cooldown", context(actor, nil, now)))
 	actor.cooldowns[art.Id] = now + cooldown
 	actor.artAt = now
+	if art.Flow then fx(actor.root.Position, nil, "Charge", actor.model, art.Id, art.Windup) end
 	begin(actor, art.Pose, art.Windup, art.Recover or 0.12, function()
 		fx(actor.root.Position, nil, "Art", actor.model, art.Id, art.Force or "")
 		local hits = Kinds[art.Kind](actor, art, target)
@@ -630,7 +646,9 @@ function Combat.act(player: Player, kind: any, arg: any)
 		actor.sprintHeld = arg == true
 		return
 	end
-	if kind == "Light" then
+	if kind == "Feint" then
+		return Acts.Feint(actor, nil, now)
+	elseif kind == "Light" then
 		arg = arg == true
 	elseif kind == "Heavy" then
 		arg = nil
@@ -699,8 +717,13 @@ local function stepActor(actor, now: number, dt: number)
 	local action = actor.action
 	if action then
 		if action.onHit and now >= action.hitAt then
-			local run = action.onHit
-			action.onHit = nil
+			local run, gap = action.onHit, action.more and action.more[action.count + 1]
+			if gap then
+				action.count += 1
+				action.hitAt += gap
+			else
+				action.onHit = nil
+			end
 			run()
 			if actor.dead then return end
 		end

@@ -5,6 +5,8 @@ return {
 		ParryRepress = 0.65, -- a block pressed sooner than this after the last one cannot parry, so mashing fails
 		ParryStun = 0.95,
 		ParryGuardDamage = 30,
+		FeintStamina = 12,
+		FeintRecover = 0.12,
 		DashIFrames = 0.24,
 		DashTime = 0.22,
 		DashDistance = 17,

@@ -290,7 +290,7 @@ function Hud.start()
 		elseif kind == "Line" then Hud.say(a)
 		elseif kind == "Beat" then beat = a
 		elseif kind == "Level" then announce("Level " .. a, "+" .. Config.Points.PerLevel .. " stat points   +1 art point", C.Gold)
-		elseif kind == "Rank" then announce(Ranks[a].Name, Ranks[a].Unlocks, C.Teal)
+		elseif kind == "Rank" then task.delay(4.6, announce, Ranks[a].Name, Ranks[a].Unlocks, C.Teal) -- after the scene
 		elseif kind == "Died" then announce("The wheel turns", "You wake at the last wheelstone you touched", C.Blood)
 		elseif kind == "Mission" then
 			if a == "Done" then announce(b, if c then "Contract complete   fresh contract +40%" else "Contract complete", C.Gold) else announce(b, "Contract failed", C.Blood) end

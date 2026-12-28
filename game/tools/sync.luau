@@ -1,5 +1,6 @@
 -- Studio command bar: pulls the scripts of one commit or branch from GitHub into this place. Needs a public repository.
--- For local work without GitHub, use Rojo with game/default.project.json instead.
+-- For local work without GitHub, use Rojo with game/default.project.json instead: that also takes the motion clips and
+-- particle layers of game/private, which are not in the public repository.
 local REF = "main"
 local Http = game:GetService("HttpService")
 local REPO = "ianis2peu-arch/chakra"
@@ -8,6 +9,8 @@ local roots = {
 	shared = { game.ReplicatedStorage, "Shared" },
 	server = { game.ServerScriptService, "Server" },
 	tests = { game.ServerStorage, "Tests" },
+	kit = { game.ServerStorage, "KitData" },
+	world = { game.ServerStorage, "WorldData" },
 	client = { game.StarterPlayer.StarterPlayerScripts, "Client" },
 }
 local files = {}
@@ -42,12 +45,6 @@ end
 for _, path in files do
 	local parts = path:split("/")
 	local file = table.remove(parts)
-	if #parts == 0 then
-		local chars = game.StarterPlayer.StarterCharacterScripts
-		if chars:FindFirstChild("Health") then chars.Health:Destroy() end
-		make("Script", "Health", chars, source[path])
-		continue
-	end
 	local class = if file:find("%.server%.luau$") then "Script" elseif file:find("%.client%.luau$") then "LocalScript" else "ModuleScript"
 	local name = file:gsub("%.server%.luau$", ""):gsub("%.client%.luau$", ""):gsub("%.luau$", "")
 	local root = roots[parts[1]]

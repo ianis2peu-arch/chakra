@@ -29,11 +29,11 @@ local player = Players.LocalPlayer
 local flat = Vector3.new(1, 0, 1)
 
 -- keys for prompts on screen
-Controls.Keys = { Light = "LMB", Heavy = "R", Block = "F", Dash = "Q", Sprint = "Shift", Menu = "M", Sense = "J", Art1 = "1", Art2 = "2", Art3 = "3", Art4 = "4", Art5 = "5" }
+Controls.Keys = { Light = "LMB", Heavy = "R", Block = "F", Dash = "Q", Sprint = "Shift", Menu = "M", Sense = "J", Feint = "RMB", Art1 = "1", Art2 = "2", Art3 = "3", Art4 = "4", Art5 = "5" }
 local K = Enum.KeyCode
 local Bindings = {
 	Light = { K.MouseLeftButton, K.ButtonX }, Heavy = { K.R, K.ButtonY }, Block = { K.F, K.ButtonL1 }, Dash = { K.Q, K.ButtonB }, Sprint = { K.LeftShift, K.ButtonL3 },
-	Menu = { K.M, K.ButtonSelect }, Sense = { K.J, K.DPadUp },
+	Feint = { K.MouseRightButton, K.DPadDown }, Menu = { K.M, K.ButtonSelect }, Sense = { K.J, K.DPadUp },
 	Art1 = { K.One, K.ButtonR1 }, Art2 = { K.Two, K.ButtonR2 }, Art3 = { K.Three, K.ButtonL2 }, Art4 = { K.Four, K.DPadRight }, Art5 = { K.Five, K.DPadLeft },
 }
 
@@ -41,6 +41,7 @@ local chain, readyAt, chainReadyAt, dashReady = 0, 0, 0, 0
 local push: { velocity: Vector3, from: number, time: number }? = nil
 local hoverUntil = 0
 local busyUntil = 0
+local strikeAt, swingId = 0, 0 -- when the swing lands; a feint before that calls it off
 
 local function parts(): (Model?, BasePart?, Humanoid?)
 	local character = player.Character
@@ -71,43 +72,49 @@ local function face(root: BasePart)
 	root.CFrame = CFrame.lookAlong(root.Position, best or look)
 end
 
-local function swing(pose: string, windup: number, recover: number, lunge: number)
+local function lengthOf(step): number
+	local time = step.Windup + step.Recover
+	for _, gap in step.More or {} do time += gap end
+	return time
+end
+
+local function swing(pose: string, windup: number, rest: number, lunge: number)
 	local character, root, humanoid = parts()
 	if not character then return end
 	face(root)
 	humanoid.AutoRotate = false
-	busyUntil = os.clock() + windup + recover * 0.6
-	Poses.play(character, pose, windup, recover)
-	task.delay(windup * 0.7, function()
-		if root.Parent then
-			Vfx.trail(character, windup * 0.3 + 0.1, Color3.fromRGB(240, 232, 214))
-			Vfx.sound("Swing", root)
-		end
-	end)
+	swingId += 1
+	strikeAt = os.clock() + windup
+	busyUntil = strikeAt + rest * 0.6
+	Poses.play(character, pose, windup, rest)
+	Vfx.swing(character, pose, windup)
 	if lunge > 0 and not push then push = { velocity = root.CFrame.LookVector * lunge, from = os.clock(), time = windup } end
 end
 
 local function light(up: boolean)
 	local now = os.clock()
-	local steps = Weapons[Store.Char.Weapon].Chain
+	local weapon = Weapons[Store.Char.Weapon]
+	local steps = weapon.Chain
 	if now < chainReadyAt or now > readyAt + C.ChainReset then chain = 0 end
 	if now < chainReadyAt then return end
 	chain += 1
 	local step = steps[chain]
 	local launch = up and chain >= 2
-	swing(if launch then "Uppercut" else step.Pose, step.Windup, step.Recover, 14)
-	readyAt = now + step.Windup + step.Recover
+	local length = lengthOf(step)
+	swing(if launch then "Uppercut" else step.Pose, step.Windup, length - step.Windup, weapon.Lunge)
+	readyAt = now + length
 	if chain >= #steps or launch then
 		chain = 0
 		chainReadyAt = readyAt + (if launch then 0.1 else C.ChainCooldown)
 		if launch then
+			local id = swingId
 			task.delay(step.Windup, function()
 				local _, root = parts()
-				if root then push = { velocity = Vector3.new(0, C.LaunchHeight * 4, 0), from = os.clock(), time = 0.24 } end
+				if root and id == swingId then push = { velocity = Vector3.new(0, C.LaunchHeight * 4, 0), from = os.clock(), time = 0.24 } end
 			end)
 		end
 	elseif Controls.OnReady then
-		Controls.OnReady(readyAt, step.Windup + step.Recover)
+		Controls.OnReady(readyAt, length)
 	end
 end
 
@@ -135,13 +142,26 @@ function Press.Heavy()
 	if not character or not canAct(character) then return end
 	Net.Act:FireServer("Heavy")
 	buffered(function()
-		local heavy = Weapons[Store.Char.Weapon].Heavy
+		local weapon = Weapons[Store.Char.Weapon]
+		local heavy = weapon.Heavy
 		if os.clock() < chainReadyAt then return end
 		chain = 0
-		swing(heavy.Pose, heavy.Windup, heavy.Recover, 10)
-		readyAt = os.clock() + heavy.Windup + heavy.Recover
+		swing(heavy.Pose, heavy.Windup, lengthOf(heavy) - heavy.Windup, weapon.Lunge * 0.8)
+		readyAt = os.clock() + lengthOf(heavy)
 		chainReadyAt = readyAt + 0.15
 	end)
+end
+-- Only during the raise of a swing. The right mouse button turns the camera the rest of the time.
+function Press.Feint()
+	local character = parts()
+	local now = os.clock()
+	if not character or not canAct(character) or now > strikeAt - 0.04 or (character:GetAttribute("Stamina") or 0) < C.FeintStamina then return end
+	Net.Act:FireServer("Feint")
+	swingId += 1
+	strikeAt, busyUntil, push = 0, now, nil
+	readyAt = now + C.FeintRecover
+	chainReadyAt = math.min(chainReadyAt, readyAt)
+	Vfx.feint(character)
 end
 function Press.Block() Net.Act:FireServer("Block", true) end
 function Press.Sprint() Net.Act:FireServer("Sprint", true) end
@@ -156,7 +176,7 @@ function Press.Dash()
 	dashReady = now + C.DashCooldown * (1 + (Build.mods(Store.Char).dashCd or 0))
 	readyAt = math.min(readyAt, now)
 	push = { velocity = direction * C.DashDistance / C.DashTime, from = now, time = C.DashTime }
-	Vfx.dash(character)
+	Vfx.dash(character, direction)
 end
 function Press.Menu() Controls.Menu() end
 function Press.Sense() Controls.Sense() end
@@ -173,6 +193,7 @@ local function art(slot: number)
 	if (character:GetAttribute("Chakra") or 0) < data.Cost or (data.Flow and (character:GetAttribute("Flow") or 0) < data.Flow) then return end
 	if os.clock() < readyAt then return end
 	swing(data.Pose, data.Windup, data.Recover or 0.12, 0)
+	strikeAt = 0 -- an art cannot be called off
 	readyAt = os.clock() + data.Windup + (data.Recover or 0.12)
 end
 for slot = 1, Config.Loadout do Press["Art" .. slot] = function() art(slot) end end
@@ -230,7 +251,15 @@ function Controls.start()
 			root.AssemblyLinearVelocity = Vector3.new(root.AssemblyLinearVelocity.X * 0.6, 1.4, root.AssemblyLinearVelocity.Z * 0.6)
 		end
 	end)
-	player.CharacterAdded:Connect(function() push, chain, readyAt, chainReadyAt, busyUntil = nil, 0, 0, 0, 0 end)
+	-- the server dresses the body itself, so the camera has to be told whom to follow
+	local function follow(character: Model)
+		push, chain, readyAt, chainReadyAt, busyUntil, strikeAt = nil, 0, 0, 0, 0, 0
+		local camera = workspace.CurrentCamera
+		camera.CameraSubject = character:WaitForChild("Humanoid") :: Humanoid
+		camera.CameraType = Enum.CameraType.Custom
+	end
+	player.CharacterAdded:Connect(follow)
+	if player.Character then task.spawn(follow, player.Character) end
 end
 
 return Controls
