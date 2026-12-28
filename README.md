@@ -9,6 +9,7 @@ What 176 videos and the official Roblox and Luau docs teach about making a Roblo
 | [concepts/](concepts) | 52 short notes, one for each topic |
 | [sources/](sources) | Notes for each video, with links to the right minute |
 | [Roblox map.canvas](<Roblox map.canvas>) | The map for Obsidian |
+| [game/](game) | **Chakra, the game**: [design](game/docs/GDD.md), [architecture](game/docs/ARCHITECTURE.md) and Luau code |
 | [graphify-out/](graphify-out) | The Graphify knowledge graph: `graph.html`, `graph.json` and a [report](graphify-out/GRAPH_REPORT.md) |
 
 ## Open it
