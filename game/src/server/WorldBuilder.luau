@@ -562,6 +562,7 @@ local function mood()
 end
 
 function WorldBuilder.build(): Model
+	pcall(function() workspace.Terrain.GrassLength = 0.25 end) -- writable from the command bar only
 	rng = Random.new(SEED)
 	local old = workspace:FindFirstChild("World")
 	if old then old:Destroy() end

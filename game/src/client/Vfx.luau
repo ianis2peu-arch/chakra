@@ -31,7 +31,7 @@ end
 local Sounds = {
 	Swing = { "rbxasset://sounds/swordslash.wav", 0.25 }, Hit = { "rbxasset://sounds/snap.mp3", 0.5 }, Heavy = { "rbxasset://sounds/collide.wav", 0.6 },
 	Block = { "rbxasset://sounds/unsheath.wav", 0.35 }, Parry = { "rbxasset://sounds/electronicpingshort.wav", 0.6 }, Dash = { "rbxasset://sounds/swoosh.wav", 0.4 },
-	Art = { "rbxasset://sounds/swordlunge.wav", 0.35 }, Click = { "rbxasset://sounds/clickfast.wav", 0.3 }, Gain = { "rbxasset://sounds/bell.wav", 0.3 },
+	Art = { "rbxasset://sounds/swordlunge.wav", 0.35 }, Click = { "rbxasset://sounds/clickfast.wav", 0.3 }, Gain = { "rbxasset://sounds/electronicpingshort.wav", 0.25 },
 }
 function Vfx.sound(name: string, at: BasePart?, pitch: number?)
 	local data = Sounds[name]

@@ -28,7 +28,7 @@ local function marker(name: string): BasePart return world.Markers:FindFirstChil
 local function near(player: Player, name: string): boolean
 	local actor, part = Combat.ofPlayer(player), marker(name)
 	if not actor or actor.dead or not part then return false end
-	return (actor.root.Position - part.Position).Magnitude <= math.max(14, part.Size.X / 2)
+	return (actor.root.Position - part.Position).Magnitude <= math.max(18, part.Size.X / 2)
 end
 
 local function cleanup(run)
@@ -181,6 +181,7 @@ function PlayerService.Requests.Accept(player, char, id)
 	local mission = type(id) == "string" and Missions[id]
 	if not mission then return false end
 	if active[player] then return false, "Finish or drop your current contract first" end
+	if not near(player, mission.Giver) then return false, "Go to " .. (if mission.Giver == "Board" then "the contract board" else "Instructor Halvane") end
 	local ok, why = available(char, id)
 	if not ok then return false, why end
 	active[player] = { id = id, step = 1, count = 0, found = {}, spawned = {}, wave = 0, begun = false }

@@ -121,6 +121,12 @@ function PlayerService.stonePosition(stone: string): Vector3
 	return marker.Position + marker.CFrame.LookVector * 9 + Vector3.new(0, 4, 0)
 end
 
+function PlayerService.moveTo(player: Player, at: Vector3)
+	local actor = Combat.ofPlayer(player)
+	actor.model:PivotTo(CFrame.new(at))
+	actor.lastAt = nil
+end
+
 local function spawnCharacter(player: Player, at: Vector3?)
 	local char = character(player)
 	if not char then return end
@@ -301,7 +307,7 @@ function Requests.Travel(player, char, stone)
 	local actor = Combat.ofPlayer(player)
 	player:RequestStreamAroundAsync(PlayerService.stonePosition(stone), 3)
 	if actor.dead then return false end
-	actor.model:PivotTo(CFrame.new(PlayerService.stonePosition(stone)))
+	PlayerService.moveTo(player, PlayerService.stonePosition(stone))
 	table.remove(char.Stones, table.find(char.Stones, stone)) -- the last stone used is where you wake up
 	table.insert(char.Stones, stone)
 	push(player)
@@ -365,11 +371,20 @@ function PlayerService.start(map)
 		rolls[player] = nil
 		DataService.save(player, true)
 	end)
-	task.spawn(function() -- anyone who fell out of the world
+	-- The client moves its own body, so the server checks the distance: more than any dash or knockback could cover is undone.
+	task.spawn(function()
 		while true do
-			task.wait(1)
+			task.wait(0.5)
 			for _, actor in Combat.Actors do
-				if actor.player and actor.root.Position.Y < -70 then actor.humanoid.Health = 0 end
+				if not actor.player or actor.dead then continue end
+				local at = actor.root.CFrame
+				if at.Y < -70 then
+					actor.humanoid.Health = 0
+				elseif actor.lastAt and ((at.Position - actor.lastAt.Position) * Vector3.new(1, 0, 1)).Magnitude > Config.Move.MaxStep then
+					actor.model:PivotTo(actor.lastAt)
+				else
+					actor.lastAt = at
+				end
 			end
 		end
 	end)

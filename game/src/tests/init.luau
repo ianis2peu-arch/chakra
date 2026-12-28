@@ -121,8 +121,8 @@ end
 
 function Tests.hit_shapes()
 	local at = CFrame.new(0, 5, 0)
-	assert(Hit.inBox(at, 8, 6, Vector3.new(0, 5, -6), 0) and not Hit.inBox(at, 8, 6, Vector3.new(0, 5, 6), 0) and not Hit.inBox(at, 8, 6, Vector3.new(9, 5, -4), 0))
-	assert(Hit.inCircle(at.Position, 10, Vector3.new(9, 5, 0), 0) and not Hit.inCircle(at.Position, 10, Vector3.new(13, 5, 0), 0))
+	assert(Hit.inBox(at, Vector3.new(0, 5, -6), 8, 6, 0) and not Hit.inBox(at, Vector3.new(0, 5, 6), 8, 6, 0) and not Hit.inBox(at, Vector3.new(9, 5, -4), 8, 6, 0))
+	assert(Hit.inCircle(at.Position, Vector3.new(9, 5, 0), 10, 0) and not Hit.inCircle(at.Position, Vector3.new(13, 5, 0), 10, 0))
 end
 
 function Tests.rolls_match_the_weights()

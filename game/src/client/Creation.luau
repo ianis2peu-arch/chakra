@@ -223,7 +223,7 @@ local function buildStage()
 		if i ~= 2 then part("Rim", Vector3.new(4.4, 1.6, 1.2), CFrame.new(0, 7, 14) * CFrame.Angles(0, 0, math.rad(i * 30)) * CFrame.new(0, 8, 0), Color3.fromRGB(70, 64, 70), Enum.Material.Slate) end
 		if i % 2 == 0 then part("Spoke", Vector3.new(0.5, 7, 0.5), CFrame.new(0, 7, 14) * CFrame.Angles(0, 0, math.rad(i * 30)) * CFrame.new(0, 4, 0), Color3.fromRGB(96, 84, 70), Enum.Material.Wood) end
 	end
-	for _, spec in { { "Key", Vector3.new(-6, 8, -9), Color3.fromRGB(255, 226, 190), 2.2 }, { "Force", Vector3.new(7, 6, 6), C.Teal, 5 }, { "Force", Vector3.new(-7, 5, 7), C.Teal, 4 } } do
+	for _, spec in { { "Key", Vector3.new(-6, 8, -9), Color3.fromRGB(255, 226, 190), 0.6 }, { "Force", Vector3.new(7, 6, 6), C.Teal, 1.1 }, { "Force", Vector3.new(-7, 5, 7), C.Teal, 0.9 } } do
 		local lamp = part("Lamp", Vector3.one, CFrame.new(spec[2]), Color3.new(), Enum.Material.SmoothPlastic)
 		lamp.Transparency = 1
 		make("PointLight", { Name = spec[1], Color = spec[3], Range = 26, Brightness = spec[4], Parent = lamp })

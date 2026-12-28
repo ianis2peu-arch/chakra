@@ -21,3 +21,4 @@ CombatService.start()
 EnemyService.start(world)
 MissionService.start(world)
 PlayerService.start(world)
+if game:GetService("RunService"):IsStudio() then require(script.DevTools)(world) end

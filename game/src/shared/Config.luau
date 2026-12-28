@@ -27,7 +27,7 @@ return {
 		BackDot = -0.35, -- hits from behind ignore blocks
 		SparringDamage = 0.6, -- player against player
 	},
-	Move = { Walk = 16, Sprint = 27, Block = 7, Attack = 9, SprintStamina = 9 },
+	Move = { Walk = 16, Sprint = 27, Block = 7, Attack = 9, SprintStamina = 9, MaxStep = 60 },
 	Regen = { Chakra = 5, Stamina = 24, StaminaDelay = 0.7, Guard = 15, GuardDelay = 1.6, Health = 0.025, HealthDelay = 8 },
 	Flow = { Max = 100, Hit = 4, Beat = 5, Parry = 18, Decay = 2.5, DecayDelay = 6, Lost = 6 },
 	Base = { Health = 120, Chakra = 100, Stamina = 100, Guard = 100 },
