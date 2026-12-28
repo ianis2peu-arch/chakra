@@ -1,0 +1,1 @@
+-- Replaces Roblox's default health regeneration (a script with this name turns it off). CombatService heals instead.
