@@ -95,7 +95,7 @@ local function buildTerrain()
 					elseif math.sqrt((x - 30) ^ 2 + (z + 640) ^ 2) < 84 then top = M.Slate end
 					for j = 1, layers do
 						local bottom = low + (j - 1) * res
-						local fill = math.clamp((h - bottom) / res, 0, 1)
+						local fill = math.clamp((h - 2 - bottom) / res, 0, 1) -- the surface is drawn half a voxel above its fill
 						if fill > 0 then
 							material[i][j][k] = if h - bottom > 12 then M.Rock else top
 							occupancy[i][j][k] = fill
@@ -158,9 +158,9 @@ local Tar, Timber, Plaster, Glow = rgb(38, 42, 48), rgb(74, 56, 44), rgb(186, 17
 local StoneC, Moss = rgb(118, 122, 120), rgb(72, 92, 70)
 
 -- A ferry-folk house: plaster and timber under a roof shaped like an overturned boat.
-local function house(x: number, z: number, turn: number, w: number, d: number, h: number)
+local function house(x: number, z: number, w: number, d: number, h: number)
 	local m = group("House")
-	local base = CFrame.new(ground(x, z)) * CFrame.Angles(0, rad(turn), 0)
+	local base = CFrame.lookAt(ground(x, z), v(0, height(x, z), 0)) -- doors face the wheelstone
 	part(m, v(w + 2, 3, d + 2), base * CFrame.new(0, 0, 0), StoneC, M.Cobblestone)
 	part(m, v(w, h, d), base * CFrame.new(0, 1.5 + h / 2, 0), Plaster, M.Plaster)
 	for sx = -1, 1, 2 do
@@ -299,7 +299,7 @@ local function person(name: string, x: number, z: number, turn: number, coat: Co
 end
 
 local function buildHamlet()
-	for _, h in { { -52, -38, 40, 18, 22, 11 }, { -74, 12, 85, 16, 20, 10 }, { 50, -46, -35, 20, 24, 12 }, { 72, 8, -90, 18, 22, 11 }, { 34, 62, -160, 20, 26, 12 }, { -26, 78, 170, 16, 20, 10 } } do house(h[1], h[2], h[3], h[4], h[5], h[6]) end
+	for _, h in { { -52, -38, 18, 22, 11 }, { -74, 12, 16, 20, 10 }, { 50, -46, 20, 24, 12 }, { 72, 8, 18, 22, 11 }, { 34, 62, 20, 26, 12 }, { -26, 78, 16, 20, 10 } } do house(h[1], h[2], h[3], h[4], h[5]) end
 	for _, l in { { -14, -24 }, { 16, -24 }, { -30, 24 }, { 32, 26 }, { 0, -74 }, { -8, -112 }, { 26, -190 }, { 58, -262 }, { 84, -44 }, { 134, -108 }, { -46, 108 }, { -60, -222 }, { -160, -282 } } do lantern(l[1], l[2]) end
 	-- gate
 	local gate = group("Gate")
@@ -431,8 +431,10 @@ local function buildChapel()
 	for s = -1, 1, 2 do part(world.Props, v(7, 44, 7), at * CFrame.new(18 * s, 21, 0) * CFrame.Angles(0, 0, rad(3 * s)), StoneC, M.Slate) end
 	part(world.Props, v(48, 6, 8), at * CFrame.new(0, 43, 0) * CFrame.Angles(0, 0, rad(-3)), StoneC, M.Slate)
 	local bronze = rgb(96, 104, 84)
-	for i, ring in { { 20, 3 }, { 18, 5 }, { 15.5, 5 }, { 11, 4 }, { 6, 2.5 } } do
-		cylinder(world.Props, ring[2] + 0.2, ring[1], at * CFrame.new(0, 1 + (i - 1) * 4.2, 0) * CFrame.Angles(rad(9), 0, rad(5)), bronze, M.CorrodedMetal)
+	for i = 0, 11 do -- a bell profile: wide lip, narrow waist, round crown
+		local t = i / 11
+		local wide = if t < 0.2 then lerp(24, 17, t / 0.2) elseif t < 0.75 then lerp(17, 13, (t - 0.2) / 0.55) else 13 * math.sqrt(1 - ((t - 0.75) / 0.27) ^ 2)
+		cylinder(world.Props, 2.2, wide, at * CFrame.Angles(rad(9), 0, rad(5)) * CFrame.new(0, 1 + i * 2, 0), bronze, M.CorrodedMetal)
 	end
 	for _ = 1, 26 do
 		local a, r = rng:NextNumber(0, 6.28), rng:NextNumber(60, 74)
@@ -541,9 +543,9 @@ local function plant()
 end
 
 local function mood()
-	Lighting.ClockTime, Lighting.GeographicLatitude = 17.1, 28
-	Lighting.Brightness, Lighting.ExposureCompensation = 2.1, 0.12
-	Lighting.Ambient, Lighting.OutdoorAmbient = rgb(66, 82, 92), rgb(104, 124, 130)
+	Lighting.ClockTime, Lighting.GeographicLatitude = 17.3, 28
+	Lighting.Brightness, Lighting.ExposureCompensation = 2.5, 0.2
+	Lighting.Ambient, Lighting.OutdoorAmbient = rgb(84, 80, 92), rgb(124, 118, 124)
 	Lighting.EnvironmentDiffuseScale, Lighting.EnvironmentSpecularScale = 0.7, 0.5
 	Lighting.GlobalShadows = true
 	local function effect(class: string, props)
@@ -551,8 +553,8 @@ local function mood()
 		for key, value in props do e[key] = value end
 		e.Parent = Lighting
 	end
-	effect("Atmosphere", { Density = 0.38, Offset = 0.1, Color = rgb(150, 178, 178), Decay = rgb(66, 92, 100), Glare = 0.1, Haze = 2.2 })
-	effect("ColorCorrectionEffect", { Contrast = 0.12, Saturation = -0.1, TintColor = rgb(238, 246, 242) })
+	effect("Atmosphere", { Density = 0.34, Offset = 0.15, Color = rgb(198, 182, 162), Decay = rgb(104, 92, 104), Glare = 0.25, Haze = 1.7 })
+	effect("ColorCorrectionEffect", { Contrast = 0.1, Saturation = -0.04, TintColor = rgb(250, 242, 232) })
 	effect("BloomEffect", { Intensity = 0.7, Size = 26, Threshold = 1.3 })
 	effect("SunRaysEffect", { Intensity = 0.06, Spread = 0.6 })
 	local blur = Lighting:FindFirstChildOfClass("DepthOfFieldEffect")
