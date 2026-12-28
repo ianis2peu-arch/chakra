@@ -11,7 +11,7 @@ local Combat = require(script.Parent.CombatService)
 
 local EnemyService = {}
 local TOKENS = 2
-local PRESS_GAP = 0.8 -- seconds between two attacks on the same player, so a crowd can be read and answered
+local PRESS_GAP = 1 -- seconds between two attacks on the same player, so a crowd can be read and answered
 local WAKE, SLEEP = 170, 230
 local LEASH = 95
 
