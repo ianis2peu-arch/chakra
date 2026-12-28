@@ -57,6 +57,7 @@ function Tests.missions_point_at_real_things()
 	for id, m in Missions do
 		for _, step in m.Steps do
 			assert(not step.Enemy or Enemies[step.Enemy], id)
+			if step.Kind == "Kill" or step.Kind == "Collect" or step.Kind == "Examine" then assert(step.Count, id .. " needs a count") end
 			for _, enemy in step.Enemies or {} do assert(Enemies[enemy], id) end
 			if world and step.Marker then assert(world.Markers:FindFirstChild(step.Marker), id .. " marker " .. step.Marker) end
 			if world and step.Set then assert(#world.Sets[step.Set]:GetChildren() >= step.Count, id .. " set " .. step.Set) end

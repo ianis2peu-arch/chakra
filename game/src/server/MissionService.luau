@@ -83,7 +83,7 @@ local function credit(player: Player, kind: string, key: string, amount: number)
 	local step = run and Missions[run.id].Steps[run.step]
 	if not step or step.Kind ~= kind or (step.Enemy or step.Set) ~= key then return end
 	run.count += amount
-	if run.count >= step.Count then nextStep(player, run) else PlayerService.push(player) end
+	if run.count >= (step.Count or 1) then nextStep(player, run) else PlayerService.push(player) end
 end
 
 function MissionService.state(player: Player): any

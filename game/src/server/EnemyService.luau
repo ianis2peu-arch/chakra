@@ -11,6 +11,7 @@ local Combat = require(script.Parent.CombatService)
 
 local EnemyService = {}
 local TOKENS = 2
+local PRESS_GAP = 0.8 -- seconds between two attacks on the same player, so a crowd can be read and answered
 local WAKE, SLEEP = 170, 230
 local LEASH = 95
 
@@ -203,12 +204,13 @@ local function think(actor, now: number)
 
 	if now >= actor.nextThink and not target.root:GetAttribute("Peace") then
 		local art = chooseAttack(actor, distance, now)
-		if art and (data.Boss or attackersOf(target) < TOKENS) then
+		if art and (data.Boss or (attackersOf(target) < TOKENS and now >= (target.pressedAt or 0) + PRESS_GAP)) then
 			face(actor, target.root.Position)
 			humanoid:Move(Vector3.zero)
 			if Combat.cast(actor, art, target, now) then
 				if actor.haste then actor.cooldowns[art.Id] = now + art.Cooldown * actor.haste end
 				telegraph(actor, art, target)
+				target.pressedAt = now
 				actor.nextThink = now + art.Windup + (art.Recover or 0.3) + rng:NextNumber(0.2, 0.8)
 				return
 			end
