@@ -1,0 +1,889 @@
+{
+	"nodes": [
+		{
+			"id": "home",
+			"type": "file",
+			"file": "Home.md",
+			"x": -200,
+			"y": -420,
+			"width": 400,
+			"height": 260,
+			"color": "6"
+		},
+		{
+			"id": "g1",
+			"type": "group",
+			"label": "1. Plan the game",
+			"x": -1430,
+			"y": 0,
+			"width": 340,
+			"height": 1400,
+			"color": "4"
+		},
+		{
+			"id": "g1t",
+			"type": "text",
+			"text": "Decide what is fun and for whom, before you build much.",
+			"x": -1410,
+			"y": 20,
+			"width": 300,
+			"height": 70
+		},
+		{
+			"id": "c-roblox-audience-and-platform",
+			"type": "file",
+			"file": "concepts/roblox-audience-and-platform.md",
+			"x": -1410,
+			"y": 110,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-core-loop",
+			"type": "file",
+			"file": "concepts/core-loop.md",
+			"x": -1410,
+			"y": 270,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-prototyping-and-playtesting",
+			"type": "file",
+			"file": "concepts/prototyping-and-playtesting.md",
+			"x": -1410,
+			"y": 430,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-onboarding",
+			"type": "file",
+			"file": "concepts/onboarding.md",
+			"x": -1410,
+			"y": 590,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-progression-and-goals",
+			"type": "file",
+			"file": "concepts/progression-and-goals.md",
+			"x": -1410,
+			"y": 750,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-quests-and-missions",
+			"type": "file",
+			"file": "concepts/quests-and-missions.md",
+			"x": -1410,
+			"y": 910,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-virtual-economy",
+			"type": "file",
+			"file": "concepts/virtual-economy.md",
+			"x": -1410,
+			"y": 1070,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-ui-ux-design",
+			"type": "file",
+			"file": "concepts/ui-ux-design.md",
+			"x": -1410,
+			"y": 1230,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "g2",
+			"type": "group",
+			"label": "2. Learn to script",
+			"x": -1010,
+			"y": 0,
+			"width": 340,
+			"height": 1720,
+			"color": "5"
+		},
+		{
+			"id": "g2t",
+			"type": "text",
+			"text": "The language and how a project is organised.",
+			"x": -990,
+			"y": 20,
+			"width": 300,
+			"height": 70
+		},
+		{
+			"id": "c-luau-basics",
+			"type": "file",
+			"file": "concepts/luau-basics.md",
+			"x": -990,
+			"y": 110,
+			"width": 300,
+			"height": 140,
+			"color": "5"
+		},
+		{
+			"id": "c-tables-and-loops",
+			"type": "file",
+			"file": "concepts/tables-and-loops.md",
+			"x": -990,
+			"y": 270,
+			"width": 300,
+			"height": 140,
+			"color": "5"
+		},
+		{
+			"id": "c-events-and-signals",
+			"type": "file",
+			"file": "concepts/events-and-signals.md",
+			"x": -990,
+			"y": 430,
+			"width": 300,
+			"height": 140,
+			"color": "5"
+		},
+		{
+			"id": "c-module-scripts",
+			"type": "file",
+			"file": "concepts/module-scripts.md",
+			"x": -990,
+			"y": 590,
+			"width": 300,
+			"height": 140,
+			"color": "5"
+		},
+		{
+			"id": "c-metatables-and-oop",
+			"type": "file",
+			"file": "concepts/metatables-and-oop.md",
+			"x": -990,
+			"y": 750,
+			"width": 300,
+			"height": 140,
+			"color": "5"
+		},
+		{
+			"id": "c-luau-types",
+			"type": "file",
+			"file": "concepts/luau-types.md",
+			"x": -990,
+			"y": 910,
+			"width": 300,
+			"height": 140,
+			"color": "5"
+		},
+		{
+			"id": "c-task-scheduler",
+			"type": "file",
+			"file": "concepts/task-scheduler.md",
+			"x": -990,
+			"y": 1070,
+			"width": 300,
+			"height": 140,
+			"color": "5"
+		},
+		{
+			"id": "c-project-structure",
+			"type": "file",
+			"file": "concepts/project-structure.md",
+			"x": -990,
+			"y": 1230,
+			"width": 300,
+			"height": 140,
+			"color": "5"
+		},
+		{
+			"id": "c-collection-service-and-attributes",
+			"type": "file",
+			"file": "concepts/collection-service-and-attributes.md",
+			"x": -990,
+			"y": 1390,
+			"width": 300,
+			"height": 140,
+			"color": "5"
+		},
+		{
+			"id": "c-debugging",
+			"type": "file",
+			"file": "concepts/debugging.md",
+			"x": -990,
+			"y": 1550,
+			"width": 300,
+			"height": 140,
+			"color": "5"
+		},
+		{
+			"id": "g3",
+			"type": "group",
+			"label": "3. Client, server and safety",
+			"x": -590,
+			"y": 0,
+			"width": 340,
+			"height": 1240,
+			"color": "1"
+		},
+		{
+			"id": "g3t",
+			"type": "text",
+			"text": "Who decides what, and how to stop cheating.",
+			"x": -570,
+			"y": 20,
+			"width": 300,
+			"height": 70
+		},
+		{
+			"id": "c-client-server-model",
+			"type": "file",
+			"file": "concepts/client-server-model.md",
+			"x": -570,
+			"y": 110,
+			"width": 300,
+			"height": 140,
+			"color": "1"
+		},
+		{
+			"id": "c-remotes",
+			"type": "file",
+			"file": "concepts/remotes.md",
+			"x": -570,
+			"y": 270,
+			"width": 300,
+			"height": 140,
+			"color": "1"
+		},
+		{
+			"id": "c-security",
+			"type": "file",
+			"file": "concepts/security.md",
+			"x": -570,
+			"y": 430,
+			"width": 300,
+			"height": 140,
+			"color": "1"
+		},
+		{
+			"id": "c-server-authority",
+			"type": "file",
+			"file": "concepts/server-authority.md",
+			"x": -570,
+			"y": 590,
+			"width": 300,
+			"height": 140,
+			"color": "1"
+		},
+		{
+			"id": "c-data-stores",
+			"type": "file",
+			"file": "concepts/data-stores.md",
+			"x": -570,
+			"y": 750,
+			"width": 300,
+			"height": 140,
+			"color": "1"
+		},
+		{
+			"id": "c-memory-stores",
+			"type": "file",
+			"file": "concepts/memory-stores.md",
+			"x": -570,
+			"y": 910,
+			"width": 300,
+			"height": 140,
+			"color": "1"
+		},
+		{
+			"id": "c-teleport-and-messaging",
+			"type": "file",
+			"file": "concepts/teleport-and-messaging.md",
+			"x": -570,
+			"y": 1070,
+			"width": 300,
+			"height": 140,
+			"color": "1"
+		},
+		{
+			"id": "g4",
+			"type": "group",
+			"label": "4. Build the gameplay",
+			"x": -170,
+			"y": 0,
+			"width": 340,
+			"height": 1400,
+			"color": "2"
+		},
+		{
+			"id": "g4t",
+			"type": "text",
+			"text": "The parts players see and touch.",
+			"x": -150,
+			"y": 20,
+			"width": 300,
+			"height": 70
+		},
+		{
+			"id": "c-gui-building",
+			"type": "file",
+			"file": "concepts/gui-building.md",
+			"x": -150,
+			"y": 110,
+			"width": 300,
+			"height": 140,
+			"color": "2"
+		},
+		{
+			"id": "c-player-input",
+			"type": "file",
+			"file": "concepts/player-input.md",
+			"x": -150,
+			"y": 270,
+			"width": 300,
+			"height": 140,
+			"color": "2"
+		},
+		{
+			"id": "c-tools-and-humanoids",
+			"type": "file",
+			"file": "concepts/tools-and-humanoids.md",
+			"x": -150,
+			"y": 430,
+			"width": 300,
+			"height": 140,
+			"color": "2"
+		},
+		{
+			"id": "c-npcs-and-pathfinding",
+			"type": "file",
+			"file": "concepts/npcs-and-pathfinding.md",
+			"x": -150,
+			"y": 590,
+			"width": 300,
+			"height": 140,
+			"color": "2"
+		},
+		{
+			"id": "c-physics",
+			"type": "file",
+			"file": "concepts/physics.md",
+			"x": -150,
+			"y": 750,
+			"width": 300,
+			"height": 140,
+			"color": "2"
+		},
+		{
+			"id": "c-cframe-and-vectors",
+			"type": "file",
+			"file": "concepts/cframe-and-vectors.md",
+			"x": -150,
+			"y": 910,
+			"width": 300,
+			"height": 140,
+			"color": "2"
+		},
+		{
+			"id": "c-raycasting",
+			"type": "file",
+			"file": "concepts/raycasting.md",
+			"x": -150,
+			"y": 1070,
+			"width": 300,
+			"height": 140,
+			"color": "2"
+		},
+		{
+			"id": "c-camera",
+			"type": "file",
+			"file": "concepts/camera.md",
+			"x": -150,
+			"y": 1230,
+			"width": 300,
+			"height": 140,
+			"color": "2"
+		},
+		{
+			"id": "g5",
+			"type": "group",
+			"label": "5. Make it feel good",
+			"x": 250,
+			"y": 0,
+			"width": 340,
+			"height": 760,
+			"color": "3"
+		},
+		{
+			"id": "g5t",
+			"type": "text",
+			"text": "Movement, sound and light.",
+			"x": 270,
+			"y": 20,
+			"width": 300,
+			"height": 70
+		},
+		{
+			"id": "c-tweening",
+			"type": "file",
+			"file": "concepts/tweening.md",
+			"x": 270,
+			"y": 110,
+			"width": 300,
+			"height": 140,
+			"color": "3"
+		},
+		{
+			"id": "c-animation",
+			"type": "file",
+			"file": "concepts/animation.md",
+			"x": 270,
+			"y": 270,
+			"width": 300,
+			"height": 140,
+			"color": "3"
+		},
+		{
+			"id": "c-sound",
+			"type": "file",
+			"file": "concepts/sound.md",
+			"x": 270,
+			"y": 430,
+			"width": 300,
+			"height": 140,
+			"color": "3"
+		},
+		{
+			"id": "c-lighting-and-effects",
+			"type": "file",
+			"file": "concepts/lighting-and-effects.md",
+			"x": 270,
+			"y": 590,
+			"width": 300,
+			"height": 140,
+			"color": "3"
+		},
+		{
+			"id": "g6",
+			"type": "group",
+			"label": "6. Make it fast",
+			"x": 670,
+			"y": 0,
+			"width": 340,
+			"height": 920,
+			"color": "6"
+		},
+		{
+			"id": "g6t",
+			"type": "text",
+			"text": "Most players use a phone.",
+			"x": 690,
+			"y": 20,
+			"width": 300,
+			"height": 70
+		},
+		{
+			"id": "c-performance",
+			"type": "file",
+			"file": "concepts/performance.md",
+			"x": 690,
+			"y": 110,
+			"width": 300,
+			"height": 140,
+			"color": "6"
+		},
+		{
+			"id": "c-networking-optimisation",
+			"type": "file",
+			"file": "concepts/networking-optimisation.md",
+			"x": 690,
+			"y": 270,
+			"width": 300,
+			"height": 140,
+			"color": "6"
+		},
+		{
+			"id": "c-instance-streaming",
+			"type": "file",
+			"file": "concepts/instance-streaming.md",
+			"x": 690,
+			"y": 430,
+			"width": 300,
+			"height": 140,
+			"color": "6"
+		},
+		{
+			"id": "c-memory-leaks",
+			"type": "file",
+			"file": "concepts/memory-leaks.md",
+			"x": 690,
+			"y": 590,
+			"width": 300,
+			"height": 140,
+			"color": "6"
+		},
+		{
+			"id": "c-parallel-luau",
+			"type": "file",
+			"file": "concepts/parallel-luau.md",
+			"x": 690,
+			"y": 750,
+			"width": 300,
+			"height": 140,
+			"color": "6"
+		},
+		{
+			"id": "g7",
+			"type": "group",
+			"label": "7. Launch, earn and grow",
+			"x": 1090,
+			"y": 0,
+			"width": 340,
+			"height": 1240,
+			"color": "4"
+		},
+		{
+			"id": "g7t",
+			"type": "text",
+			"text": "What to do when real players arrive.",
+			"x": 1110,
+			"y": 20,
+			"width": 300,
+			"height": 70
+		},
+		{
+			"id": "c-analytics-and-kpis",
+			"type": "file",
+			"file": "concepts/analytics-and-kpis.md",
+			"x": 1110,
+			"y": 110,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-experiments-and-configs",
+			"type": "file",
+			"file": "concepts/experiments-and-configs.md",
+			"x": 1110,
+			"y": 270,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-discovery-and-growth",
+			"type": "file",
+			"file": "concepts/discovery-and-growth.md",
+			"x": 1110,
+			"y": 430,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-liveops",
+			"type": "file",
+			"file": "concepts/liveops.md",
+			"x": 1110,
+			"y": 590,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-monetization",
+			"type": "file",
+			"file": "concepts/monetization.md",
+			"x": 1110,
+			"y": 750,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-season-pass",
+			"type": "file",
+			"file": "concepts/season-pass.md",
+			"x": 1110,
+			"y": 910,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "c-ai-workflows",
+			"type": "file",
+			"file": "concepts/ai-workflows.md",
+			"x": 1110,
+			"y": 1070,
+			"width": 300,
+			"height": 140,
+			"color": "4"
+		},
+		{
+			"id": "src",
+			"type": "group",
+			"label": "Where it comes from",
+			"x": -1770,
+			"y": 1840,
+			"width": 3540,
+			"height": 180
+		},
+		{
+			"id": "s-level-up-essentials",
+			"type": "file",
+			"file": "sources/level-up-essentials.md",
+			"x": -1750,
+			"y": 1860,
+			"width": 300,
+			"height": 140
+		},
+		{
+			"id": "s-roblox-staff-sessions",
+			"type": "file",
+			"file": "sources/roblox-staff-sessions.md",
+			"x": -1430,
+			"y": 1860,
+			"width": 300,
+			"height": 140
+		},
+		{
+			"id": "s-developer-stories",
+			"type": "file",
+			"file": "sources/developer-stories.md",
+			"x": -1110,
+			"y": 1860,
+			"width": 300,
+			"height": 140
+		},
+		{
+			"id": "s-beginners-scripting",
+			"type": "file",
+			"file": "sources/beginners-scripting.md",
+			"x": -790,
+			"y": 1860,
+			"width": 300,
+			"height": 140
+		},
+		{
+			"id": "s-roblox-scripting-tutorials-2024",
+			"type": "file",
+			"file": "sources/roblox-scripting-tutorials-2024.md",
+			"x": -470,
+			"y": 1860,
+			"width": 300,
+			"height": 140
+		},
+		{
+			"id": "s-brawldev-gui",
+			"type": "file",
+			"file": "sources/brawldev-gui.md",
+			"x": -150,
+			"y": 1860,
+			"width": 300,
+			"height": 140
+		},
+		{
+			"id": "s-brawldev-advanced",
+			"type": "file",
+			"file": "sources/brawldev-advanced.md",
+			"x": 170,
+			"y": 1860,
+			"width": 300,
+			"height": 140
+		},
+		{
+			"id": "s-advanced-scripting-tutorials",
+			"type": "file",
+			"file": "sources/advanced-scripting-tutorials.md",
+			"x": 490,
+			"y": 1860,
+			"width": 300,
+			"height": 140
+		},
+		{
+			"id": "s-saving-player-data",
+			"type": "file",
+			"file": "sources/saving-player-data.md",
+			"x": 810,
+			"y": 1860,
+			"width": 300,
+			"height": 140
+		},
+		{
+			"id": "s-scripting-tutorials",
+			"type": "file",
+			"file": "sources/scripting-tutorials.md",
+			"x": 1130,
+			"y": 1860,
+			"width": 300,
+			"height": 140
+		},
+		{
+			"id": "s-roblox-docs",
+			"type": "file",
+			"file": "sources/roblox-docs.md",
+			"x": 1450,
+			"y": 1860,
+			"width": 300,
+			"height": 140
+		}
+	],
+	"edges": [
+		{
+			"id": "e-home-g1",
+			"fromNode": "home",
+			"fromSide": "bottom",
+			"toNode": "g1",
+			"toSide": "top"
+		},
+		{
+			"id": "e-home-g2",
+			"fromNode": "home",
+			"fromSide": "bottom",
+			"toNode": "g2",
+			"toSide": "top"
+		},
+		{
+			"id": "e-1",
+			"fromNode": "g1",
+			"fromSide": "right",
+			"toNode": "g2",
+			"toSide": "left",
+			"label": "then"
+		},
+		{
+			"id": "e-home-g3",
+			"fromNode": "home",
+			"fromSide": "bottom",
+			"toNode": "g3",
+			"toSide": "top"
+		},
+		{
+			"id": "e-2",
+			"fromNode": "g2",
+			"fromSide": "right",
+			"toNode": "g3",
+			"toSide": "left",
+			"label": "then"
+		},
+		{
+			"id": "e-home-g4",
+			"fromNode": "home",
+			"fromSide": "bottom",
+			"toNode": "g4",
+			"toSide": "top"
+		},
+		{
+			"id": "e-3",
+			"fromNode": "g3",
+			"fromSide": "right",
+			"toNode": "g4",
+			"toSide": "left",
+			"label": "then"
+		},
+		{
+			"id": "e-home-g5",
+			"fromNode": "home",
+			"fromSide": "bottom",
+			"toNode": "g5",
+			"toSide": "top"
+		},
+		{
+			"id": "e-4",
+			"fromNode": "g4",
+			"fromSide": "right",
+			"toNode": "g5",
+			"toSide": "left",
+			"label": "then"
+		},
+		{
+			"id": "e-home-g6",
+			"fromNode": "home",
+			"fromSide": "bottom",
+			"toNode": "g6",
+			"toSide": "top"
+		},
+		{
+			"id": "e-5",
+			"fromNode": "g5",
+			"fromSide": "right",
+			"toNode": "g6",
+			"toSide": "left",
+			"label": "then"
+		},
+		{
+			"id": "e-home-g7",
+			"fromNode": "home",
+			"fromSide": "bottom",
+			"toNode": "g7",
+			"toSide": "top"
+		},
+		{
+			"id": "e-6",
+			"fromNode": "g6",
+			"fromSide": "right",
+			"toNode": "g7",
+			"toSide": "left",
+			"label": "then"
+		},
+		{
+			"id": "x-remotes-security",
+			"fromNode": "c-remotes",
+			"fromSide": "right",
+			"toNode": "c-security",
+			"toSide": "left",
+			"label": "check every message",
+			"color": "1"
+		},
+		{
+			"id": "x-core-loop-analytics-and-kpis",
+			"fromNode": "c-core-loop",
+			"fromSide": "right",
+			"toNode": "c-analytics-and-kpis",
+			"toSide": "left",
+			"label": "measure it",
+			"color": "1"
+		},
+		{
+			"id": "x-virtual-economy-monetization",
+			"fromNode": "c-virtual-economy",
+			"fromSide": "right",
+			"toNode": "c-monetization",
+			"toSide": "left",
+			"label": "prices",
+			"color": "1"
+		},
+		{
+			"id": "x-gui-building-tweening",
+			"fromNode": "c-gui-building",
+			"fromSide": "right",
+			"toNode": "c-tweening",
+			"toSide": "left",
+			"label": "movement",
+			"color": "1"
+		},
+		{
+			"id": "x-physics-networking-optimisation",
+			"fromNode": "c-physics",
+			"fromSide": "right",
+			"toNode": "c-networking-optimisation",
+			"toSide": "left",
+			"label": "ownership",
+			"color": "1"
+		}
+	]
+}
