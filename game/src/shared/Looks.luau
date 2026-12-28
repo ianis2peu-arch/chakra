@@ -87,6 +87,7 @@ function Looks.dress(model: Model, look, mark: Color3?)
 	local function add(limb, spec, color) piece(limb, spec, color).Parent = folder end
 
 	for _, item in head:GetChildren() do if item:IsA("Decal") then item:Destroy() end end
+	if head:IsA("MeshPart") then head.TextureID = "" end -- newer heads have the default face painted on
 	local hair, eyes = Creation.HairColors[look.HairColor], Creation.EyeColors[look.Eyes]
 	local color = Creation.OutfitColors[look.Color]
 	local dark, light = color:Lerp(Color3.new(0, 0, 0), 0.4), color:Lerp(Color3.new(1, 1, 1), 0.35)
